@@ -18,20 +18,23 @@ body:has(.blank-home) .skip {
   perspective: 1000px;
 }
 .home-logo-3d {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
+  position: relative;
   width: min(560px, 100%);
+  aspect-ratio: 432 / 137;
   transform-style: preserve-3d;
-  will-change: transform, filter;
-  filter: drop-shadow(0 12px 20px rgba(28, 38, 112, 0.12));
+  will-change: transform;
 }
-.home-logo {
-  display: block;
+.home-logo-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  display: block;
   user-select: none;
   pointer-events: none;
+}
+.home-logo-shadow {
+  filter: blur(10px);
 }
 @media (max-width: 560px) {
   .home-top {
