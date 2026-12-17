@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArchitectureNotes } from "@/components/architecture/architecture-notes";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
           height="137"
         />
       </section>
+      <ArchitectureNotes />
     </main>
   );
 }

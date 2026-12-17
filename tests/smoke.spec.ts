@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("homepage displays the Tauri logo", async ({ page }) => {
+test("homepage explains Tauri architecture interactively", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main.blank-home")).toBeVisible();
   await expect(page.getByRole("img", { name: "Tauri" })).toBeVisible();
@@ -8,7 +8,17 @@ test("homepage displays the Tauri logo", async ({ page }) => {
     "background-size",
     "50px 50px",
   );
-  await expect(page.getByRole("heading")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: /Web experience/ }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /Rust core/ }).click();
+  await expect(page.locator(".layer-detail")).toContainText(
+    "The Rust side manages application logic",
+  );
+  await expect(page.getByRole("button", { name: /Rust core/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await expect(page.locator("header")).toBeHidden();
   await expect(page.locator("footer")).toBeHidden();
 });
@@ -23,4 +33,23 @@ test("documentation and highlighted MDX remain available", async ({ page }) => {
     .getByRole("link", { name: "Command library" })
     .click();
   await expect(page.locator("pre code").first()).toContainText("pnpm dev");
+});
+
+test("architecture notes fit mobile and respond to keyboard", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const bridge = page.getByRole("button", { name: /Tauri IPC/ });
+  await bridge.focus();
+  await page.keyboard.press("Enter");
+  await expect(bridge).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".layer-detail")).toContainText(
+    "exchange messages",
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });
