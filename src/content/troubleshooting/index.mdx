@@ -1,0 +1,13 @@
+# Troubleshooting
+
+## Dependency installation fails
+
+Check that your pnpm version matches `packageManager` in `package.json`, then run `pnpm install --frozen-lockfile`.
+
+## Missing styles on GitHub Pages
+
+The workflow must set `PAGES_BASE_PATH` to `/tauri-dev-progress` before building. Publish the generated `out` directory.
+
+## Unsupported server feature
+
+This portal is a static export. Features requiring a runtime server must be redesigned for build-time generation or moved to an external service.

@@ -1,0 +1,14 @@
+# Architecture
+
+The documentation portal uses Next.js App Router and exports static HTML. MDX files are compiled at build time, and Motion runs in client components.
+
+| Layer        | Responsibility                 |
+| ------------ | ------------------------------ |
+| App Router   | Pages, layouts, and metadata   |
+| MDX content  | Development documentation      |
+| Motion       | Accessible entrance animations |
+| GitHub Pages | Static delivery                |
+
+## Application boundaries
+
+This repository contains the documentation website. Tauri application implementation details will be documented here as they are confirmed.

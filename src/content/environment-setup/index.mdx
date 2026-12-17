@@ -1,0 +1,21 @@
+# Environment setup
+
+Use the project folder `D:\\Project\\afn\\tauri-dev-progress`.
+
+## Verify your tools
+
+```powershell
+node --version
+pnpm --version
+git --version
+code --version
+```
+
+## Start the portal
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open http://localhost:3000. The project pins pnpm in `package.json`. CI uses Node.js 24; the local environment currently has Node.js 26.
