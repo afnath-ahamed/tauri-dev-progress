@@ -4,10 +4,7 @@ test("homepage explains Tauri architecture interactively", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main.blank-home")).toBeVisible();
   await expect(page.getByRole("img", { name: "Tauri" })).toBeVisible();
-  await expect(page.locator(".home-top")).toHaveCSS(
-    "background-size",
-    "50px 50px",
-  );
+  await expect(page.locator("body")).toHaveCSS("background-size", "50px 50px");
   await expect(
     page.getByRole("heading", { name: /Web experience/ }),
   ).toBeVisible();
@@ -25,6 +22,7 @@ test("homepage explains Tauri architecture interactively", async ({ page }) => {
 
 test("documentation and highlighted MDX remain available", async ({ page }) => {
   await page.goto("/docs/");
+  await expect(page.locator("body")).toHaveCSS("background-size", "50px 50px");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Build. Understand.",
   );
