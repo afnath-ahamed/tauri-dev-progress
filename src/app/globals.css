@@ -60,6 +60,11 @@ body:has(.blank-home) .skip {
   font: 700 11px/1.4 monospace;
   letter-spacing: 0.12em;
 }
+.notes-kicker-intro {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
 .notes-heading h1 {
   font-size: clamp(45px, 5vw, 74px);
   line-height: 1.07;

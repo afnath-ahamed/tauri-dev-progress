@@ -59,7 +59,7 @@ export function ArchitectureNotes() {
     <section className="notes-section" aria-labelledby="notes-title">
       <div className="notes-heading">
         <div>
-          <span className="notes-kicker">TAURI 2 / THE ESSENTIALS</span>
+          <span className="notes-kicker notes-kicker-intro">INTRO</span>
           <h1 id="notes-title">
             Web experience.
             <br />
