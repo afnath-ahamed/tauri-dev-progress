@@ -4,6 +4,10 @@ test("homepage displays the Tauri logo", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main.blank-home")).toBeVisible();
   await expect(page.getByRole("img", { name: "Tauri" })).toBeVisible();
+  await expect(page.locator(".home-top")).toHaveCSS(
+    "background-size",
+    "50px 50px",
+  );
   await expect(page.getByRole("heading")).toHaveCount(0);
   await expect(page.locator("header")).toBeHidden();
   await expect(page.locator("footer")).toBeHidden();
