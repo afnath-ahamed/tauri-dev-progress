@@ -1,5 +1,14 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+body:has(.blank-home) .header,
+body:has(.blank-home) footer,
+body:has(.blank-home) .skip {
+  display: none;
+}
+.blank-home {
+  min-height: 100vh;
+  max-width: none;
+}
 :root {
   color-scheme: light;
   --bg: #fcfcff;
