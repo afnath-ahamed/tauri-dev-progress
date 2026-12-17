@@ -11,9 +11,9 @@ export default function Home() {
             <span className="dot" /> THE DEVELOPMENT JOURNAL / TAURI 2
           </div>
           <h1>
-            From first commit.
+            Building with Tauri 2.
             <br />
-            To <em>something real.</em>
+            <em>Documenting every step.</em>
           </h1>
           <p className="intro">
             The decisions, experiments, and small wins behind a Tauri

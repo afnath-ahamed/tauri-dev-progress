@@ -4,7 +4,7 @@ test("homepage, navigation and highlighted MDX work", async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "From first commit",
+    "Building with Tauri 2",
   );
   await page.getByRole("link", { name: "Explore the documentation" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(

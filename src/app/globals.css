@@ -1,12 +1,12 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 :root {
-  color-scheme: dark;
-  --bg: #0c1111;
-  --text: #edf1eb;
-  --muted: #929e99;
-  --line: #263330;
-  --mint: #a5e8bd;
+  color-scheme: light;
+  --bg: #fcfcff;
+  --text: #1c1f28;
+  --muted: #616674;
+  --line: #e2e5ed;
+  --mint: #1118b5;
 }
 * {
   box-sizing: border-box;
@@ -71,6 +71,7 @@ main {
 }
 .hero {
   padding: 100px 48px 85px;
+  background: radial-gradient(circle at 80% 40%, #ebedff, transparent 45%);
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 60px;
@@ -98,8 +99,7 @@ h1 {
   margin: 27px 0;
 }
 h1 em {
-  font-family: Georgia, serif;
-  font-weight: 400;
+  font-style: normal;
   color: var(--mint);
 }
 .intro {
@@ -118,17 +118,21 @@ h1 em {
 }
 .button {
   background: var(--mint);
-  color: #122419;
+  color: white;
   padding: 15px 18px;
-  border-radius: 5px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 14px;
   font-weight: 600;
-  transition: background 0.2s;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s;
+  box-shadow: 0 8px 25px #1118b526;
 }
 .button:hover {
-  background: #c4f8d6;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px #1118b53d;
 }
 .text-link {
   display: flex;
@@ -136,23 +140,23 @@ h1 em {
   align-items: center;
 }
 .terminal {
-  border: 1px solid #34423c;
-  border-radius: 9px;
-  background: #111a17;
-  box-shadow: 0 25px 90px #0005;
-  transform: rotate(-1deg);
+  border: 1px solid #d9dce9;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 25px 65px #1d24501c;
 }
 .terminal-bar {
   padding: 15px;
   display: flex;
   justify-content: space-between;
-  color: #87928c;
+  color: #747b8a;
+  background: #f8f9ff;
   border-bottom: 1px solid var(--line);
   font: 10px monospace;
 }
 .terminal-bar > span:first-child {
   letter-spacing: 3px;
-  color: #587064;
+  color: #6973d8;
 }
 .terminal-body {
   padding: 24px 20px;
@@ -168,7 +172,7 @@ h1 em {
   color: var(--mint);
 }
 .warm {
-  color: #d3be92;
+  color: #8b4598;
 }
 .terminal-status {
   border-top: 1px solid var(--line);
@@ -180,6 +184,7 @@ h1 em {
 .strip {
   border-block: 1px solid var(--line);
   margin: 0 48px;
+  background: #f8f9ff;
   padding: 24px 0;
   display: flex;
   justify-content: space-between;
@@ -216,17 +221,20 @@ h2 {
 .card {
   display: block;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 11px;
   padding: 24px;
   min-height: 190px;
-  background: #111816;
+  background: white;
+  box-shadow: 0 4px 14px #1d245008;
   transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.2s,
-    background 0.2s;
+    box-shadow 0.3s;
 }
 .card:hover {
-  border-color: #8dbb9e;
-  background: #17221c;
+  transform: translateY(-5px);
+  border-color: #aab0ee;
+  box-shadow: 0 15px 35px #1d245014;
 }
 .card-top {
   display: flex;
@@ -268,29 +276,33 @@ footer {
   color: var(--mint);
 }
 .prose {
-  --tw-prose-body: #b2beb7;
-  --tw-prose-headings: #edf1eb;
-  --tw-prose-links: #a5e8bd;
-  --tw-prose-bold: #edf1eb;
-  --tw-prose-code: #a5e8bd;
-  --tw-prose-bullets: #a5e8bd;
-  --tw-prose-th-borders: #34423c;
-  --tw-prose-td-borders: #263330;
+  --tw-prose-body: #424956;
+  --tw-prose-headings: #1c1f28;
+  --tw-prose-links: #1118b5;
+  --tw-prose-bold: #1c1f28;
+  --tw-prose-code: #1118b5;
+  --tw-prose-bullets: #1118b5;
+  --tw-prose-th-borders: #d9dce6;
+  --tw-prose-td-borders: #e2e5ed;
   max-width: 760px;
 }
 .prose pre {
-  background: #141e1a;
+  background: #171b31;
+  color: #e8e9ff;
   border: 1px solid var(--line);
   overflow: auto;
 }
 .prose code {
   font-size: 12px;
 }
+.prose pre code {
+  color: inherit;
+}
 .skip {
   position: absolute;
   top: -100px;
   background: var(--mint);
-  color: #122419;
+  color: white;
   padding: 10px;
 }
 .skip:focus {

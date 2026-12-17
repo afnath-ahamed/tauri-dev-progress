@@ -10,10 +10,10 @@ export function Reveal({
   const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={false}
-      whileInView={reduced ? undefined : { y: [12, 0], opacity: [0.7, 1] }}
+      initial={reduced ? false : { y: 22, opacity: 0 }}
+      whileInView={reduced ? undefined : { y: 0, opacity: 1 }}
       viewport={{ once: true }}
-      transition={{ delay, duration: 0.5 }}
+      transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
