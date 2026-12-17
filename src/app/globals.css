@@ -8,11 +8,14 @@ body:has(.blank-home) .skip {
 .blank-home {
   min-height: 100vh;
   max-width: none;
-  padding: clamp(24px, 6vw, 64px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(40px, 6vw, 72px) 24px;
 }
 .home-logo {
   display: block;
-  width: min(432px, 100%);
+  width: min(640px, 100%);
   height: auto;
 }
 :root {
