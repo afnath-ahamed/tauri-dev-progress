@@ -120,11 +120,11 @@ export function PaperTearFrame() {
         filter="url(#paper-tear-macro)"
       />
 
-      {/* 3. Pixel-locked thin black outer border along the exact torn edge */}
+      {/* 3. Pixel-locked thin grey outer border along the exact torn edge */}
       <path
         d={TEAR_CUTOUT_PATH}
         fill="none"
-        stroke="rgba(20, 24, 34, 0.72)"
+        stroke="rgba(105, 115, 136, 0.55)"
         strokeWidth="1.25"
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
