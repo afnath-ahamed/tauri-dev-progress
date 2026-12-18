@@ -311,16 +311,21 @@ body:has(.blank-home) .skip {
     padding: 72px 28px;
   }
   .layer-flow {
-    gap: 12px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    flex-direction: column;
   }
   .flow-item,
   .flow-item:last-child {
-    display: block;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .layer-card {
+    min-height: 0;
   }
   .flow-link {
-    display: none;
+    width: 34px;
+    margin: 16px auto;
+    transform: rotate(90deg);
   }
   .notes-bottom {
     grid-template-columns: 1fr;
@@ -339,10 +344,8 @@ body:has(.blank-home) .skip {
   }
   .layer-flow {
     margin: 28px 0 22px;
-    gap: 10px;
   }
   .layer-card {
-    min-height: 155px;
     padding: 15px 12px;
   }
   .layer-card strong {
