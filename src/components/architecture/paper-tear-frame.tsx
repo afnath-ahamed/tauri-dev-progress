@@ -180,17 +180,7 @@ export function PaperTearFrame() {
         />
       </g>
 
-      {/* 2. Fine inner crease hairline */}
-      <path
-        d={TEAR_CUTOUT_PATH}
-        fill="none"
-        stroke="rgba(22, 28, 46, 0.24)"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-        filter="url(#paper-tear-macro)"
-      />
-
-      {/* 3. Micro fibrous white cotton-paper torn deckle lip */}
+      {/* 2. Micro fibrous white cotton-paper torn deckle lip */}
       <path
         d={TEAR_CUTOUT_PATH}
         fill="none"
@@ -198,6 +188,17 @@ export function PaperTearFrame() {
         strokeWidth="6.5"
         strokeLinejoin="round"
         filter="url(#paper-fiber-micro)"
+      />
+
+      {/* 3. Crisp thin black outer border along the torn perimeter */}
+      <path
+        d={TEAR_CUTOUT_PATH}
+        fill="none"
+        stroke="rgba(20, 24, 34, 0.72)"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+        filter="url(#paper-tear-macro)"
       />
 
       {/* 4. Subtle curled-back torn paper flaps along top rip */}
