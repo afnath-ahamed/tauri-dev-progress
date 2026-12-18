@@ -3,17 +3,6 @@ const TEAR_CUTOUT_PATH =
 
 const SHEET_WITH_HOLE_PATH = `M-40 -40 H1240 V430 H-40 Z ${TEAR_CUTOUT_PATH}`;
 
-const TOP_CURL_LEFT =
-  "M218 120 C252 92 298 76 346 72 C320 88 282 106 244 126 Z";
-
-const TOP_CURL_CENTER = "M414 70 C442 52 480 56 516 78 C486 78 456 72 426 74 Z";
-
-const TOP_CURL_RIGHT =
-  "M584 102 C614 82 652 84 686 96 C652 96 618 96 584 102 Z";
-
-const TOP_CURL_FAR_RIGHT =
-  "M914 78 C932 46 958 42 982 72 C962 68 938 72 914 78 Z";
-
 export function PaperTearFrame() {
   return (
     <svg
@@ -25,10 +14,11 @@ export function PaperTearFrame() {
       <defs>
         <filter
           id="paper-tear-macro"
-          x="-6%"
-          y="-12%"
-          width="112%"
-          height="128%"
+          filterUnits="userSpaceOnUse"
+          x="-40"
+          y="-40"
+          width="1280"
+          height="470"
         >
           <feTurbulence
             type="fractalNoise"
@@ -47,34 +37,12 @@ export function PaperTearFrame() {
         </filter>
 
         <filter
-          id="paper-fiber-micro"
-          x="-6%"
-          y="-12%"
-          width="112%"
-          height="128%"
-        >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.095 0.14"
-            numOctaves="4"
-            seed="31"
-            result="microNoise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="microNoise"
-            scale="7"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-
-        <filter
           id="paper-ao-shadow"
-          x="-8%"
-          y="-14%"
-          width="116%"
-          height="136%"
+          filterUnits="userSpaceOnUse"
+          x="-40"
+          y="-40"
+          width="1280"
+          height="470"
         >
           <feTurbulence
             type="fractalNoise"
@@ -108,49 +76,11 @@ export function PaperTearFrame() {
           />
         </filter>
 
-        <filter
-          id="paper-curl-shadow"
-          x="-20%"
-          y="-30%"
-          width="140%"
-          height="170%"
-        >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.07 0.1"
-            numOctaves="3"
-            seed="13"
-            result="curlNoise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="curlNoise"
-            scale="5"
-            xChannelSelector="R"
-            yChannelSelector="G"
-            result="roughCurl"
-          />
-          <feDropShadow
-            in="roughCurl"
-            dx="0"
-            dy="3"
-            stdDeviation="3"
-            floodColor="#14192b"
-            floodOpacity="0.18"
-          />
-        </filter>
-
         <linearGradient id="paper-cavity-fill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#e5e8f0" />
           <stop offset="28%" stopColor="#f3f4f8" />
           <stop offset="72%" stopColor="#f6f7fa" />
           <stop offset="100%" stopColor="#eceef5" />
-        </linearGradient>
-
-        <linearGradient id="paper-curl-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="65%" stopColor="#eceef4" />
-          <stop offset="100%" stopColor="#cfd4e0" />
         </linearGradient>
 
         <mask id="paper-cavity-mask">
@@ -163,7 +93,7 @@ export function PaperTearFrame() {
         </mask>
       </defs>
 
-      {/* 1. Smooth matte inner cavity + two-stage directional top-lip shadow */}
+      {/* 1. Smooth matte inner cavity + pixel-locked directional top-lip shadow */}
       <g mask="url(#paper-cavity-mask)">
         <rect
           x="-40"
@@ -180,17 +110,17 @@ export function PaperTearFrame() {
         />
       </g>
 
-      {/* 2. Micro fibrous white cotton-paper torn deckle lip */}
+      {/* 2. Pixel-locked white cotton-paper torn deckle lip */}
       <path
         d={TEAR_CUTOUT_PATH}
         fill="none"
         stroke="#ffffff"
-        strokeWidth="6.5"
+        strokeWidth="4.5"
         strokeLinejoin="round"
-        filter="url(#paper-fiber-micro)"
+        filter="url(#paper-tear-macro)"
       />
 
-      {/* 3. Crisp thin black outer border along the torn perimeter */}
+      {/* 3. Pixel-locked thin black outer border along the exact torn edge */}
       <path
         d={TEAR_CUTOUT_PATH}
         fill="none"
@@ -200,14 +130,6 @@ export function PaperTearFrame() {
         vectorEffect="non-scaling-stroke"
         filter="url(#paper-tear-macro)"
       />
-
-      {/* 4. Subtle curled-back torn paper flaps along top rip */}
-      <g filter="url(#paper-curl-shadow)">
-        <path d={TOP_CURL_LEFT} fill="url(#paper-curl-grad)" />
-        <path d={TOP_CURL_CENTER} fill="url(#paper-curl-grad)" />
-        <path d={TOP_CURL_RIGHT} fill="url(#paper-curl-grad)" />
-        <path d={TOP_CURL_FAR_RIGHT} fill="url(#paper-curl-grad)" />
-      </g>
     </svg>
   );
 }
