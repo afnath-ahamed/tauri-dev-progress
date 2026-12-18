@@ -192,6 +192,7 @@ body:has(.blank-home) .skip {
   width: clamp(22px, 4vw, 62px);
   height: 2px;
   flex: none;
+  margin: 0 8px;
   background: #4855d9;
   position: relative;
 }
@@ -324,7 +325,7 @@ body:has(.blank-home) .skip {
   }
   .flow-link {
     width: 34px;
-    margin: 16px auto;
+    margin: 24px auto;
     transform: rotate(90deg);
   }
   .notes-bottom {
