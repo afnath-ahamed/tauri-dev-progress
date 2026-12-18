@@ -83,33 +83,33 @@ export function PaperTearFrame() {
           <feDropShadow
             in="tornShape"
             dx="0"
-            dy="8"
-            stdDeviation="8"
+            dy="9"
+            stdDeviation="9"
             floodColor="#161d36"
-            floodOpacity="0.22"
+            floodOpacity="0.26"
           />
           <feDropShadow
             dx="0"
             dy="2"
-            stdDeviation="2"
+            stdDeviation="2.5"
             floodColor="#161d36"
-            floodOpacity="0.14"
+            floodOpacity="0.16"
           />
         </filter>
 
         <linearGradient id="paper-crease-light" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#eceef4" />
-          <stop offset="28%" stopColor="#f8f9fc" />
-          <stop offset="52%" stopColor="#eef0f6" />
-          <stop offset="78%" stopColor="#f9fafe" />
-          <stop offset="100%" stopColor="#eaecef" />
+          <stop offset="0%" stopColor="#fcfcff" />
+          <stop offset="30%" stopColor="#ffffff" />
+          <stop offset="55%" stopColor="#f7f8fc" />
+          <stop offset="80%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#fcfcff" />
         </linearGradient>
 
         <linearGradient id="paper-fold-highlight" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.55)" />
-          <stop offset="35%" stopColor="rgba(22,29,54,0.04)" />
-          <stop offset="65%" stopColor="rgba(255,255,255,0.45)" />
-          <stop offset="100%" stopColor="rgba(22,29,54,0.05)" />
+          <stop offset="0%" stopColor="rgba(255,255,255,0.75)" />
+          <stop offset="35%" stopColor="rgba(22,29,54,0.022)" />
+          <stop offset="65%" stopColor="rgba(255,255,255,0.7)" />
+          <stop offset="100%" stopColor="rgba(22,29,54,0.02)" />
         </linearGradient>
 
         <pattern
@@ -140,7 +140,7 @@ export function PaperTearFrame() {
       <path
         d={SHEET_WITH_HOLE_PATH}
         fillRule="evenodd"
-        fill="#f2f3f7"
+        fill="#fcfcff"
         filter="url(#paper-cavity-shadow)"
       />
 
