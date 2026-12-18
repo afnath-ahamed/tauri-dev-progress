@@ -214,15 +214,6 @@ body:has(.blank-home) .skip {
 .flow-link::after {
   right: -1px;
 }
-.flow-link span {
-  position: absolute;
-  right: -1px;
-  top: -4px;
-  border: solid #4855d9;
-  border-width: 0 2px 2px 0;
-  padding: 3px;
-  transform: rotate(-45deg);
-}
 .layer-detail {
   min-height: 180px;
   display: flex;
