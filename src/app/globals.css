@@ -76,7 +76,6 @@ body:has(.blank-home) .skip {
   color: #252935;
   transform-origin: left center;
   transform: rotateX(6deg) rotateY(-4deg);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   text-shadow:
     0 1px 0 #1c202c,
     0 2px 0 #171b26,
@@ -84,9 +83,6 @@ body:has(.blank-home) .skip {
     0 4px 0 #0f121b,
     0 5px 0 #0b0e16,
     0 10px 18px rgba(20, 26, 56, 0.16);
-}
-.notes-heading h1:hover {
-  transform: rotateX(0deg) rotateY(0deg) translateY(-2px);
 }
 .notes-heading h1 span {
   display: inline-block;
