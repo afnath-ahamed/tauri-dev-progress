@@ -214,6 +214,45 @@ body:has(.blank-home) .skip {
 .flow-link::after {
   right: -1px;
 }
+.flow-pulse {
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px #4855d9,
+    0 0 10px 2px #4855d966;
+  opacity: 0;
+  animation: flow-pulse 3.6s ease-in-out infinite;
+}
+.flow-item:nth-child(2) .flow-pulse {
+  animation-delay: 0.26s;
+}
+.flow-item:nth-child(3) .flow-pulse {
+  animation-delay: 0.52s;
+}
+@keyframes flow-pulse {
+  0% {
+    left: 1px;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  28% {
+    left: calc(100% - 9px);
+    opacity: 1;
+  }
+  32%,
+  100% {
+    left: calc(100% - 9px);
+    opacity: 0;
+  }
+}
 .layer-detail {
   min-height: 180px;
   display: flex;

@@ -102,7 +102,9 @@ export function ArchitectureNotes() {
                   <span className="layer-sub">{layer.eyebrow}</span>
                 </button>
                 {index < layers.length - 1 && (
-                  <span className="flow-link" aria-hidden="true" />
+                  <span className="flow-link" aria-hidden="true">
+                    <span className="flow-pulse" />
+                  </span>
                 )}
               </div>
             );
