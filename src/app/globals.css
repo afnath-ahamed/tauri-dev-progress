@@ -30,7 +30,7 @@ body:has(.blank-home) .skip {
 .home-logo-3d {
   position: relative;
   z-index: 2;
-  width: min(500px, 68%);
+  width: min(460px, 60%);
   aspect-ratio: 432 / 137;
   transform-style: preserve-3d;
   will-change: transform;

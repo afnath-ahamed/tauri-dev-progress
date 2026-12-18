@@ -1,7 +1,15 @@
 const TEAR_CUTOUT_PATH =
-  "M58 134 C130 112 205 84 290 66 C355 52 405 42 448 38 C490 58 545 84 610 88 C680 92 752 70 832 68 C908 66 968 72 1018 106 C1058 134 1082 178 1086 226 C1088 266 1054 302 998 318 C928 338 840 326 760 336 C695 344 652 352 595 342 C515 328 430 332 342 322 C252 312 184 282 132 238 C92 204 68 170 58 134 Z";
+  "M46 116 L112 124 L178 112 L242 132 L308 94 L388 76 L444 66 L508 82 L564 118 L618 96 L688 124 L758 126 L834 148 L908 146 L976 178 L1038 202 L1076 224 L1022 254 L946 278 L866 286 L782 310 L712 328 L636 322 L568 332 L488 318 L412 308 L342 292 L276 286 L216 254 L154 214 L98 168 Z";
 
 const SHEET_WITH_HOLE_PATH = `M-40 -40 H1240 V430 H-40 Z ${TEAR_CUTOUT_PATH}`;
+
+const TOP_CURL_LEFT =
+  "M218 120 C252 92 298 76 346 72 C320 88 282 106 244 126 Z";
+
+const TOP_CURL_CENTER = "M414 70 C442 52 480 56 516 78 C486 78 456 72 426 74 Z";
+
+const TOP_CURL_RIGHT =
+  "M584 106 C608 86 638 88 666 110 C638 106 612 104 584 106 Z";
 
 export function PaperTearFrame() {
   return (
@@ -13,119 +21,188 @@ export function PaperTearFrame() {
     >
       <defs>
         <filter
-          id="paper-tear-edge"
+          id="paper-tear-macro"
           x="-6%"
-          y="-10%"
-          width="112%"
-          height="124%"
-        >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.028 0.046"
-            numOctaves="4"
-            seed="7"
-            result="noise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="noise"
-            scale="16"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-
-        <filter
-          id="paper-fiber-rim"
-          x="-6%"
-          y="-10%"
-          width="112%"
-          height="124%"
-        >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.06 0.095"
-            numOctaves="3"
-            seed="11"
-            result="fiberNoise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="fiberNoise"
-            scale="10"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-
-        <filter
-          id="paper-inner-shadow"
-          x="-8%"
           y="-12%"
-          width="116%"
-          height="130%"
+          width="112%"
+          height="128%"
         >
           <feTurbulence
             type="fractalNoise"
-            baseFrequency="0.028 0.046"
+            baseFrequency="0.024 0.042"
             numOctaves="4"
-            seed="7"
-            result="edgeNoise"
+            seed="19"
+            result="macroNoise"
           />
           <feDisplacementMap
             in="SourceGraphic"
-            in2="edgeNoise"
-            scale="16"
+            in2="macroNoise"
+            scale="15"
             xChannelSelector="R"
             yChannelSelector="G"
-            result="tornShape"
+          />
+        </filter>
+
+        <filter
+          id="paper-fiber-micro"
+          x="-6%"
+          y="-12%"
+          width="112%"
+          height="128%"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.095 0.14"
+            numOctaves="4"
+            seed="31"
+            result="microNoise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="microNoise"
+            scale="7"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+
+        <filter
+          id="paper-ao-shadow"
+          x="-8%"
+          y="-14%"
+          width="116%"
+          height="136%"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.024 0.042"
+            numOctaves="4"
+            seed="19"
+            result="shadowNoise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="shadowNoise"
+            scale="15"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="tornSheet"
           />
           <feDropShadow
-            in="tornShape"
+            in="tornSheet"
             dx="0"
-            dy="8"
-            stdDeviation="9"
-            floodColor="#161d36"
-            floodOpacity="0.28"
+            dy="14"
+            stdDeviation="13"
+            floodColor="#14192b"
+            floodOpacity="0.24"
+          />
+          <feDropShadow
+            dx="0"
+            dy="3"
+            stdDeviation="3.5"
+            floodColor="#101526"
+            floodOpacity="0.44"
           />
         </filter>
+
+        <filter
+          id="paper-curl-shadow"
+          x="-20%"
+          y="-30%"
+          width="140%"
+          height="170%"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.07 0.1"
+            numOctaves="3"
+            seed="13"
+            result="curlNoise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="curlNoise"
+            scale="5"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="roughCurl"
+          />
+          <feDropShadow
+            in="roughCurl"
+            dx="0"
+            dy="3"
+            stdDeviation="3"
+            floodColor="#14192b"
+            floodOpacity="0.18"
+          />
+        </filter>
+
+        <linearGradient id="paper-cavity-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#e5e8f0" />
+          <stop offset="28%" stopColor="#f3f4f8" />
+          <stop offset="72%" stopColor="#f6f7fa" />
+          <stop offset="100%" stopColor="#eceef5" />
+        </linearGradient>
+
+        <linearGradient id="paper-curl-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="65%" stopColor="#eceef4" />
+          <stop offset="100%" stopColor="#cfd4e0" />
+        </linearGradient>
 
         <mask id="paper-cavity-mask">
           <rect x="-40" y="-40" width="1280" height="470" fill="#000000" />
           <path
             d={TEAR_CUTOUT_PATH}
             fill="#ffffff"
-            filter="url(#paper-tear-edge)"
+            filter="url(#paper-tear-macro)"
           />
         </mask>
       </defs>
 
-      {/* 1. Grey recessed cavity + inner shadow clipped strictly inside the tear */}
+      {/* 1. Smooth matte inner cavity + two-stage directional top-lip shadow */}
       <g mask="url(#paper-cavity-mask)">
         <rect
           x="-40"
           y="-40"
           width="1280"
           height="470"
-          fill="rgba(202, 209, 226, 0.52)"
+          fill="url(#paper-cavity-fill)"
         />
         <path
           d={SHEET_WITH_HOLE_PATH}
           fillRule="evenodd"
           fill="#fcfcff"
-          filter="url(#paper-inner-shadow)"
+          filter="url(#paper-ao-shadow)"
         />
       </g>
 
-      {/* 2. Torn white fibrous paper lip along the rip contour */}
+      {/* 2. Fine inner crease hairline */}
+      <path
+        d={TEAR_CUTOUT_PATH}
+        fill="none"
+        stroke="rgba(22, 28, 46, 0.24)"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        filter="url(#paper-tear-macro)"
+      />
+
+      {/* 3. Micro fibrous white cotton-paper torn deckle lip */}
       <path
         d={TEAR_CUTOUT_PATH}
         fill="none"
         stroke="#ffffff"
-        strokeWidth="8"
+        strokeWidth="6.5"
         strokeLinejoin="round"
-        filter="url(#paper-fiber-rim)"
+        filter="url(#paper-fiber-micro)"
       />
+
+      {/* 4. Subtle curled-back torn paper flaps along top rip */}
+      <g filter="url(#paper-curl-shadow)">
+        <path d={TOP_CURL_LEFT} fill="url(#paper-curl-grad)" />
+        <path d={TOP_CURL_CENTER} fill="url(#paper-curl-grad)" />
+        <path d={TOP_CURL_RIGHT} fill="url(#paper-curl-grad)" />
+      </g>
     </svg>
   );
 }
