@@ -57,7 +57,10 @@ body:has(.blank-home) .skip {
 }
 .notes-kicker {
   color: #1118b5;
-  font: 700 11px/1.4 monospace;
+  font:
+    700 11px/1.4 var(--font-mono),
+    ui-monospace,
+    monospace;
   letter-spacing: 0.12em;
 }
 .notes-kicker-intro {
@@ -177,7 +180,10 @@ body:has(.blank-home) .skip {
 .layer-index {
   align-self: flex-end;
   color: #9aa2b7;
-  font: 11px monospace;
+  font:
+    11px var(--font-mono),
+    ui-monospace,
+    monospace;
 }
 .layer-icon {
   width: 44px;
@@ -195,7 +201,10 @@ body:has(.blank-home) .skip {
 }
 .layer-sub {
   color: #7b8191;
-  font: 10px monospace;
+  font:
+    10px var(--font-mono),
+    ui-monospace,
+    monospace;
   letter-spacing: 0.04em;
   margin-top: 8px;
 }
@@ -393,7 +402,11 @@ body {
     linear-gradient(to bottom, rgba(110, 120, 135, 0.14) 1px, transparent 1px);
   background-size: 50px 50px;
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 a {
   text-decoration: none;
@@ -530,7 +543,10 @@ h1 em {
   color: #747b8a;
   background: #f8f9ff;
   border-bottom: 1px solid var(--line);
-  font: 10px monospace;
+  font:
+    10px var(--font-mono),
+    ui-monospace,
+    monospace;
 }
 .terminal-bar > span:first-child {
   letter-spacing: 3px;
@@ -538,7 +554,10 @@ h1 em {
 }
 .terminal-body {
   padding: 24px 20px;
-  font: 12px/1.9 monospace;
+  font:
+    12px/1.9 var(--font-mono),
+    ui-monospace,
+    monospace;
 }
 .terminal-body p {
   margin: 7px 0;
@@ -617,7 +636,10 @@ h2 {
 .card-top {
   display: flex;
   justify-content: space-between;
-  font: 11px monospace;
+  font:
+    11px var(--font-mono),
+    ui-monospace,
+    monospace;
   color: var(--mint);
 }
 .card h3 {
@@ -671,6 +693,7 @@ footer {
   overflow: auto;
 }
 .prose code {
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
 }
 .prose pre code {
