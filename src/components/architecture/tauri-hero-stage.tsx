@@ -97,14 +97,15 @@ export function TauriHeroStage() {
   const springX = useSpring(pointerX, { stiffness: 150, damping: 20 });
   const springY = useSpring(pointerY, { stiffness: 150, damping: 20 });
 
-  const rotateX = useTransform(springY, [-0.5, 0.5], [20, -12]);
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-24, 16]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [6, -6]);
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-8, 8]);
 
   function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
     if (reduced || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
-    pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
-    pointerY.set((event.clientY - rect.top) / rect.height - 0.5);
+    const clamp = (v: number) => Math.max(-0.5, Math.min(0.5, v));
+    pointerX.set(clamp((event.clientX - rect.left) / rect.width - 0.5));
+    pointerY.set(clamp((event.clientY - rect.top) / rect.height - 0.5));
   }
 
   function handlePointerLeave() {
@@ -124,7 +125,7 @@ export function TauriHeroStage() {
         role="img"
         aria-label="Tauri"
         className="home-logo-3d"
-        style={reduced ? { rotateX: 8, rotateY: -10 } : { rotateX, rotateY }}
+        style={reduced ? { rotateX: 0, rotateY: 0 } : { rotateX, rotateY }}
       >
         <TauriSvgLayer z={-26} isShadow />
         {DEPTH_SLICES.map((z) => (
