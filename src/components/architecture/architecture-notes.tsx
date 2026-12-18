@@ -67,9 +67,8 @@ export function ArchitectureNotes() {
           </h1>
         </div>
         <p>
-          Tauri is an open-source framework for building desktop and mobile
-          applications with web technologies and a Rust-powered application
-          core.
+          Tauri is an open-source framework for building lightweight, secure,
+          cross-platform applications using web technologies and Rust.
         </p>
       </div>
       <div className="architecture-board">
