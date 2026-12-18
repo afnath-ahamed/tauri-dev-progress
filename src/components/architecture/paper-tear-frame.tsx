@@ -59,7 +59,7 @@ export function PaperTearFrame() {
         </filter>
 
         <filter
-          id="paper-cavity-shadow"
+          id="paper-inner-shadow"
           x="-8%"
           y="-12%"
           width="116%"
@@ -83,102 +83,49 @@ export function PaperTearFrame() {
           <feDropShadow
             in="tornShape"
             dx="0"
-            dy="9"
+            dy="8"
             stdDeviation="9"
             floodColor="#161d36"
-            floodOpacity="0.26"
-          />
-          <feDropShadow
-            dx="0"
-            dy="2"
-            stdDeviation="2.5"
-            floodColor="#161d36"
-            floodOpacity="0.16"
+            floodOpacity="0.28"
           />
         </filter>
 
-        <linearGradient id="paper-crease-light" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fcfcff" />
-          <stop offset="30%" stopColor="#ffffff" />
-          <stop offset="55%" stopColor="#f7f8fc" />
-          <stop offset="80%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#fcfcff" />
-        </linearGradient>
-
-        <linearGradient id="paper-fold-highlight" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.75)" />
-          <stop offset="35%" stopColor="rgba(22,29,54,0.022)" />
-          <stop offset="65%" stopColor="rgba(255,255,255,0.7)" />
-          <stop offset="100%" stopColor="rgba(22,29,54,0.02)" />
-        </linearGradient>
-
-        <pattern
-          id="paper-sheet-grid"
-          width="48"
-          height="48"
-          patternUnits="userSpaceOnUse"
-        >
-          <path
-            d="M 48 0 L 0 0 0 48"
-            fill="none"
-            stroke="rgba(110, 120, 138, 0.13)"
-            strokeWidth="1"
-          />
-        </pattern>
-
-        <mask id="paper-tear-mask">
-          <rect x="-40" y="-40" width="1280" height="470" fill="#ffffff" />
+        <mask id="paper-cavity-mask">
+          <rect x="-40" y="-40" width="1280" height="470" fill="#000000" />
           <path
             d={TEAR_CUTOUT_PATH}
-            fill="#000000"
+            fill="#ffffff"
             filter="url(#paper-tear-edge)"
           />
         </mask>
       </defs>
 
-      {/* 1. Directional cast shadow into the recessed cavity */}
-      <path
-        d={SHEET_WITH_HOLE_PATH}
-        fillRule="evenodd"
-        fill="#fcfcff"
-        filter="url(#paper-cavity-shadow)"
-      />
+      {/* 1. Grey recessed cavity + inner shadow clipped strictly inside the tear */}
+      <g mask="url(#paper-cavity-mask)">
+        <rect
+          x="-40"
+          y="-40"
+          width="1280"
+          height="470"
+          fill="rgba(202, 209, 226, 0.52)"
+        />
+        <path
+          d={SHEET_WITH_HOLE_PATH}
+          fillRule="evenodd"
+          fill="#fcfcff"
+          filter="url(#paper-inner-shadow)"
+        />
+      </g>
 
       {/* 2. Torn white fibrous paper lip along the rip contour */}
       <path
         d={TEAR_CUTOUT_PATH}
         fill="none"
         stroke="#ffffff"
-        strokeWidth="9"
+        strokeWidth="8"
         strokeLinejoin="round"
         filter="url(#paper-fiber-rim)"
-        transform="translate(0, 2)"
       />
-
-      {/* 3. Outer textured graph-paper sheet with soft crease lighting */}
-      <g mask="url(#paper-tear-mask)">
-        <rect
-          x="-40"
-          y="-40"
-          width="1280"
-          height="470"
-          fill="url(#paper-crease-light)"
-        />
-        <rect
-          x="-40"
-          y="-40"
-          width="1280"
-          height="470"
-          fill="url(#paper-sheet-grid)"
-        />
-        <rect
-          x="-40"
-          y="-40"
-          width="1280"
-          height="470"
-          fill="url(#paper-fold-highlight)"
-        />
-      </g>
     </svg>
   );
 }
