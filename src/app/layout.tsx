@@ -44,6 +44,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${sans.variable} ${mono.variable} ${display.variable}`}
+      suppressHydrationWarning
     >
       <body>
         <a className="skip" href="#main">
