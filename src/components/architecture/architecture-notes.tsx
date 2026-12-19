@@ -54,9 +54,6 @@ const STEP_MS = 600;
 const STEP_COUNT = layers.length * 2 - 1;
 
 export function ArchitectureNotes() {
-  const [active, setActive] =
-    useState<(typeof layers)[number]["id"]>("frontend");
-  const [auto, setAuto] = useState(true);
   const [step, setStep] = useState(0);
   const [inView, setInView] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -73,24 +70,22 @@ export function ArchitectureNotes() {
   }, []);
 
   useEffect(() => {
-    if (!auto || !inView) return;
+    if (!inView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setStep((current) => (current + 1) % STEP_COUNT);
     }, STEP_MS);
     return () => window.clearInterval(timer);
-  }, [auto, inView]);
+  }, [inView]);
 
-  const glowIndex = auto
-    ? Math.floor(step / 2)
-    : layers.findIndex((layer) => layer.id === active);
-  const pulseIndex = auto && step % 2 === 1 ? (step - 1) / 2 : -1;
+  const glowIndex = Math.floor(step / 2);
+  const pulseIndex = step % 2 === 1 ? (step - 1) / 2 : -1;
   const selected = layers[glowIndex];
   const Icon = selected.icon;
 
   function selectLayer(id: (typeof layers)[number]["id"]) {
-    setAuto(false);
-    setActive(id);
+    const index = layers.findIndex((layer) => layer.id === id);
+    setStep(index * 2);
   }
   return (
     <section
