@@ -11,6 +11,7 @@ import {
   Zap,
 } from "lucide-react";
 import { TornPaperFrame } from "./paper-tear-frame";
+import { IntroWash } from "./intro-wash";
 
 const layers = [
   {
@@ -103,10 +104,13 @@ export function ArchitectureNotes() {
             <span>Native reach.</span>
           </h1>
         </div>
-        <p>
-          Tauri is an open-source framework for building lightweight, secure,
-          cross-platform applications using web technologies and Rust.
-        </p>
+        <div className="notes-intro">
+          <IntroWash />
+          <p>
+            Tauri is an open-source framework for building lightweight, secure,
+            cross-platform applications using web technologies and Rust.
+          </p>
+        </div>
       </div>
       <div className="torn-sheet">
         <TornPaperFrame />
