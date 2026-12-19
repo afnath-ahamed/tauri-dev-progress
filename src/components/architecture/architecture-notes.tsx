@@ -10,6 +10,7 @@ import {
   Terminal,
   Zap,
 } from "lucide-react";
+import { TornPaperFrame } from "./paper-tear-frame";
 
 const layers = [
   {
@@ -107,102 +108,107 @@ export function ArchitectureNotes() {
           cross-platform applications using web technologies and Rust.
         </p>
       </div>
-      <div className="architecture-board" ref={boardRef}>
-        <div className="board-heading">
-          <div>
-            <span className="notes-kicker">EXPLORE THE ARCHITECTURE</span>
-            <h2>Four layers, one application.</h2>
+      <div className="torn-sheet">
+        <TornPaperFrame />
+        <div className="architecture-board" ref={boardRef}>
+          <div className="board-heading">
+            <div>
+              <span className="notes-kicker">EXPLORE THE ARCHITECTURE</span>
+              <h2>Four layers, one application.</h2>
+            </div>
+            <span className="board-hint">Select a layer to explore</span>
           </div>
-          <span className="board-hint">Select a layer to explore</span>
-        </div>
-        <div
-          className="layer-flow"
-          role="group"
-          aria-label="Tauri architecture layers"
-        >
-          {layers.map((layer, index) => {
-            const LayerIcon = layer.icon;
-            return (
-              <div className="flow-item" key={layer.id}>
-                <button
-                  type="button"
-                  className={`layer-card ${glowIndex === index ? "is-active" : ""}`}
-                  onClick={() => selectLayer(layer.id)}
-                  aria-pressed={glowIndex === index}
-                >
-                  <span className="layer-index">0{index + 1}</span>
-                  <span className="layer-icon">
-                    <LayerIcon size={24} strokeWidth={1.8} />
-                  </span>
-                  <strong>{layer.label}</strong>
-                  <span className="layer-sub">{layer.eyebrow}</span>
-                </button>
-                {index < layers.length - 1 && (
-                  <span
-                    className={`flow-link ${pulseIndex === index ? "is-pulsing" : ""}`}
-                    aria-hidden="true"
+          <div
+            className="layer-flow"
+            role="group"
+            aria-label="Tauri architecture layers"
+          >
+            {layers.map((layer, index) => {
+              const LayerIcon = layer.icon;
+              return (
+                <div className="flow-item" key={layer.id}>
+                  <button
+                    type="button"
+                    className={`layer-card ${glowIndex === index ? "is-active" : ""}`}
+                    onClick={() => selectLayer(layer.id)}
+                    aria-pressed={glowIndex === index}
                   >
-                    <span className="flow-pulse" />
-                  </span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <div className="layer-detail" aria-live="polite">
-          <div className="detail-icon">
-            <Icon size={26} />
+                    <span className="layer-index">0{index + 1}</span>
+                    <span className="layer-icon">
+                      <LayerIcon size={24} strokeWidth={1.8} />
+                    </span>
+                    <strong>{layer.label}</strong>
+                    <span className="layer-sub">{layer.eyebrow}</span>
+                  </button>
+                  {index < layers.length - 1 && (
+                    <span
+                      className={`flow-link ${pulseIndex === index ? "is-pulsing" : ""}`}
+                      aria-hidden="true"
+                    >
+                      <span className="flow-pulse" />
+                    </span>
+                  )}
+                </div>
+              );
+            })}
           </div>
-          <div>
-            <span className="notes-kicker">{selected.eyebrow}</span>
-            <h3>{selected.label}</h3>
-            <p>{selected.detail}</p>
-            <div className="detail-chips">
-              {selected.chips.map((chip) => (
-                <span key={chip}>{chip}</span>
-              ))}
+          <div className="layer-detail" aria-live="polite">
+            <div className="detail-icon">
+              <Icon size={26} />
+            </div>
+            <div>
+              <span className="notes-kicker">{selected.eyebrow}</span>
+              <h3>{selected.label}</h3>
+              <p>{selected.detail}</p>
+              <div className="detail-chips">
+                {selected.chips.map((chip) => (
+                  <span key={chip}>{chip}</span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
+        <div className="notes-bottom">
+          <div className="notes-block">
+            <span className="notes-icon">
+              <Smartphone size={23} />
+            </span>
+            <h3>One framework, five targets</h3>
+            <p>
+              Build for Windows, macOS, Linux, Android, and iOS from a shared
+              application foundation.
+            </p>
+          </div>
+          <div className="notes-block">
+            <span className="notes-icon">
+              <LockKeyhole size={23} />
+            </span>
+            <h3>Access with intention</h3>
+            <p>
+              Capabilities and permissions help define which native commands a
+              window or WebView can use.
+            </p>
+          </div>
+          <div className="notes-block">
+            <span className="notes-icon">
+              <Zap size={23} />
+            </span>
+            <h3>Built to stay lean</h3>
+            <p>
+              By using the system WebView instead of bundling Chromium, Tauri
+              can produce smaller packages. Actual size and memory use depend on
+              the app.
+            </p>
+          </div>
+        </div>
+        <p className="notes-source">
+          Architecture and platform details:{" "}
+          <a href="https://tauri.app/concept/architecture/">
+            Tauri architecture
+          </a>{" "}
+          · <a href="https://tauri.app/security/capabilities/">Capabilities</a>
+        </p>
       </div>
-      <div className="notes-bottom">
-        <div className="notes-block">
-          <span className="notes-icon">
-            <Smartphone size={23} />
-          </span>
-          <h3>One framework, five targets</h3>
-          <p>
-            Build for Windows, macOS, Linux, Android, and iOS from a shared
-            application foundation.
-          </p>
-        </div>
-        <div className="notes-block">
-          <span className="notes-icon">
-            <LockKeyhole size={23} />
-          </span>
-          <h3>Access with intention</h3>
-          <p>
-            Capabilities and permissions help define which native commands a
-            window or WebView can use.
-          </p>
-        </div>
-        <div className="notes-block">
-          <span className="notes-icon">
-            <Zap size={23} />
-          </span>
-          <h3>Built to stay lean</h3>
-          <p>
-            By using the system WebView instead of bundling Chromium, Tauri can
-            produce smaller packages. Actual size and memory use depend on the
-            app.
-          </p>
-        </div>
-      </div>
-      <p className="notes-source">
-        Architecture and platform details:{" "}
-        <a href="https://tauri.app/concept/architecture/">Tauri architecture</a>{" "}
-        · <a href="https://tauri.app/security/capabilities/">Capabilities</a>
-      </p>
     </section>
   );
 }
