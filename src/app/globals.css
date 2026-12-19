@@ -166,6 +166,14 @@ body:has(.blank-home) .skip {
   box-shadow:
     0 0 0 4px #e9ebff,
     0 15px 30px #1c26701a;
+  animation: card-glow var(--step, 600ms) ease-in-out;
+}
+@keyframes card-glow {
+  50% {
+    box-shadow:
+      0 0 0 8px #e2e5ff,
+      0 18px 38px #4855d94d;
+  }
 }
 .layer-card:focus-visible {
   outline: 2px solid #2635df;
@@ -241,27 +249,22 @@ body:has(.blank-home) .skip {
     0 0 0 2px #4855d9,
     0 0 10px 2px #4855d966;
   opacity: 0;
-  animation: flow-pulse 3.6s ease-in-out infinite;
 }
-.flow-item:nth-child(2) .flow-pulse {
-  animation-delay: 1.2s;
-}
-.flow-item:nth-child(3) .flow-pulse {
-  animation-delay: 2.4s;
+.flow-link.is-pulsing .flow-pulse {
+  animation: flow-pulse var(--step, 600ms) ease-in-out;
 }
 @keyframes flow-pulse {
   0% {
     left: 1px;
     opacity: 0;
   }
-  3% {
+  12% {
     opacity: 1;
   }
-  30% {
+  88% {
     left: calc(100% - 9px);
     opacity: 1;
   }
-  33.33%,
   100% {
     left: calc(100% - 9px);
     opacity: 0;

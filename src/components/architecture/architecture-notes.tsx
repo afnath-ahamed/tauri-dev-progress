@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowRight,
   Code2,
@@ -50,13 +50,54 @@ const layers = [
   },
 ] as const;
 
+const STEP_MS = 600;
+const STEP_COUNT = layers.length * 2 - 1;
+
 export function ArchitectureNotes() {
   const [active, setActive] =
     useState<(typeof layers)[number]["id"]>("frontend");
-  const selected = layers.find((layer) => layer.id === active)!;
+  const [auto, setAuto] = useState(true);
+  const [step, setStep] = useState(0);
+  const [inView, setInView] = useState(false);
+  const boardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const board = boardRef.current;
+    if (!board) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.2 },
+    );
+    observer.observe(board);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!auto || !inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setStep((current) => (current + 1) % STEP_COUNT);
+    }, STEP_MS);
+    return () => window.clearInterval(timer);
+  }, [auto, inView]);
+
+  const glowIndex = auto
+    ? Math.floor(step / 2)
+    : layers.findIndex((layer) => layer.id === active);
+  const pulseIndex = auto && step % 2 === 1 ? (step - 1) / 2 : -1;
+  const selected = layers[glowIndex];
   const Icon = selected.icon;
+
+  function selectLayer(id: (typeof layers)[number]["id"]) {
+    setAuto(false);
+    setActive(id);
+  }
   return (
-    <section className="notes-section" aria-labelledby="notes-title">
+    <section
+      className="notes-section"
+      style={{ "--step": `${STEP_MS}ms` } as CSSProperties}
+      aria-labelledby="notes-title"
+    >
       <div className="notes-heading">
         <div>
           <span className="notes-kicker notes-kicker-intro">INTRO</span>
@@ -71,7 +112,7 @@ export function ArchitectureNotes() {
           cross-platform applications using web technologies and Rust.
         </p>
       </div>
-      <div className="architecture-board">
+      <div className="architecture-board" ref={boardRef}>
         <div className="board-heading">
           <div>
             <span className="notes-kicker">EXPLORE THE ARCHITECTURE</span>
@@ -90,9 +131,9 @@ export function ArchitectureNotes() {
               <div className="flow-item" key={layer.id}>
                 <button
                   type="button"
-                  className={`layer-card ${active === layer.id ? "is-active" : ""}`}
-                  onClick={() => setActive(layer.id)}
-                  aria-pressed={active === layer.id}
+                  className={`layer-card ${glowIndex === index ? "is-active" : ""}`}
+                  onClick={() => selectLayer(layer.id)}
+                  aria-pressed={glowIndex === index}
                 >
                   <span className="layer-index">0{index + 1}</span>
                   <span className="layer-icon">
@@ -102,7 +143,10 @@ export function ArchitectureNotes() {
                   <span className="layer-sub">{layer.eyebrow}</span>
                 </button>
                 {index < layers.length - 1 && (
-                  <span className="flow-link" aria-hidden="true">
+                  <span
+                    className={`flow-link ${pulseIndex === index ? "is-pulsing" : ""}`}
+                    aria-hidden="true"
+                  >
                     <span className="flow-pulse" />
                   </span>
                 )}
