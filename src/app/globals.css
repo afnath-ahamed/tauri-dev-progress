@@ -1007,6 +1007,94 @@ footer {
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+.phase-step + .phase-step {
+  margin-top: 22px;
+}
+.code-card {
+  margin: 6px 0 18px;
+  border-radius: 16px;
+  background: #f1f2f6;
+  overflow: hidden;
+}
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.code-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b5263;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #d5d8e6;
+  border-radius: 8px;
+  background: #fff;
+  color: #4b5263;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.code-copy:hover {
+  border-color: #6670dc;
+  color: #1118b5;
+}
+.code-body {
+  margin: 0;
+  padding: 4px 16px 18px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #5c43b5;
+  overflow-x: auto;
+}
+.code-line {
+  display: block;
+  white-space: pre;
+}
+.settings-table {
+  width: 100%;
+  margin: 6px 0 18px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.settings-table th,
+.settings-table td {
+  text-align: left;
+  padding: 13px 0;
+  border-bottom: 1px solid #e6e8f3;
+}
+.settings-table th {
+  color: #1f2330;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.settings-table td {
+  color: #3d4252;
+  width: 50%;
+}
+.settings-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.settings-mono {
+  padding: 3px 8px;
+  border: 1px solid #e0e3f5;
+  border-radius: 6px;
+  background: #f7f7ff;
+  color: #252935;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+}
 @media (max-width: 850px) {
   .phase-section {
     padding: 20px 68px 80px;
@@ -1016,6 +1104,11 @@ footer {
   }
   .tool-row {
     flex-wrap: wrap;
+  }
+  .code-head,
+  .code-body {
+    padding-left: 13px;
+    padding-right: 13px;
   }
 }
 @media (max-width: 560px) {
@@ -1037,5 +1130,25 @@ footer {
   }
   .tool-download {
     align-self: flex-start;
+  }
+  .phase-step-head p .phase-chip {
+    margin-left: 6px;
+  }
+  .code-card {
+    border-radius: 12px;
+  }
+  .code-body {
+    font-size: 12px;
+  }
+  .settings-table {
+    font-size: 12.5px;
+  }
+  .settings-table th,
+  .settings-table td {
+    padding: 11px 0;
+  }
+  .settings-mono {
+    font-size: 11px;
+    word-break: break-all;
   }
 }
