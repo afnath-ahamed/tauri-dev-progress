@@ -244,24 +244,24 @@ body:has(.blank-home) .skip {
   animation: flow-pulse 3.6s ease-in-out infinite;
 }
 .flow-item:nth-child(2) .flow-pulse {
-  animation-delay: 0.26s;
+  animation-delay: 1.2s;
 }
 .flow-item:nth-child(3) .flow-pulse {
-  animation-delay: 0.52s;
+  animation-delay: 2.4s;
 }
 @keyframes flow-pulse {
   0% {
     left: 1px;
     opacity: 0;
   }
-  6% {
+  3% {
     opacity: 1;
   }
-  28% {
+  30% {
     left: calc(100% - 9px);
     opacity: 1;
   }
-  32%,
+  33.33%,
   100% {
     left: calc(100% - 9px);
     opacity: 0;
