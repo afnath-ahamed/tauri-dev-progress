@@ -984,19 +984,6 @@ footer {
   border-color: #6670dc;
   transform: translateY(-1px);
 }
-.phase-note {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  color: #8a90a0;
-  font-size: 11px;
-  margin: 28px 0 0;
-}
-.phase-note svg {
-  flex: none;
-  color: #1118b5;
-}
 .phase-chip {
   border: 1px solid #e0e3f5;
   border-radius: 30px;

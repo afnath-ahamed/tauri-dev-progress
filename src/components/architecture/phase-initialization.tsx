@@ -1,7 +1,7 @@
 import { CopyButton } from "@/components/architecture/copy-button";
 import { PrerequisiteChecklist } from "@/components/architecture/prerequisite-checklist";
 import { ProjectSettings } from "@/components/architecture/project-settings";
-import { ExternalLink, Link2, Terminal } from "lucide-react";
+import { ExternalLink, Terminal } from "lucide-react";
 
 const tools = [
   {
@@ -170,12 +170,6 @@ export function PhaseInitialization() {
         </div>
         <ProjectSettings />
       </div>
-      <p className="phase-note">
-        <Link2 size={14} aria-hidden="true" />
-        These are the required development tools for our selected stack on
-        Windows.
-        <span className="phase-chip">Tauri</span>
-      </p>
     </section>
   );
 }
