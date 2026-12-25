@@ -1071,11 +1071,15 @@ footer {
   top: 12px;
   z-index: 3;
   margin: 24px 0;
-  padding: 16px 20px;
-  border: 1px solid #cdd2ee;
-  border-radius: 14px;
-  background: #fffffff2;
-  box-shadow: 0 10px 28px #202b6817;
+  padding: 20px 24px 18px;
+  border: 1px solid #c8cff1;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #fff 0%, #f8f9ff 62%, #eef0ff 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 4px #7581b418,
+    0 3px 0 #bbc3e7,
+    0 13px 26px #202b6826;
   backdrop-filter: blur(10px);
 }
 .check-progress-heading {
@@ -1092,12 +1096,39 @@ footer {
 .check-progress progress {
   display: block;
   width: 100%;
-  height: 7px;
-  margin-top: 12px;
-  accent-color: #1728ce;
+  height: 14px;
+  margin-top: 16px;
+  border: 1px solid #c5cbe5;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  background: #e7eaf5;
+  box-shadow:
+    inset 0 2px 4px #59648747,
+    0 1px 0 #fff;
+}
+.check-progress progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #e7eaf5;
+  box-shadow: inset 0 2px 4px #59648747;
+}
+.check-progress progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7c88ff 0%, #3446e8 42%, #1728bd 100%);
+  box-shadow:
+    inset 0 2px 1px #ffffff73,
+    1px 0 3px #1728bd66;
+  transition: width 0.25s ease;
+}
+.check-progress progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7c88ff 0%, #3446e8 42%, #1728bd 100%);
+  box-shadow:
+    inset 0 2px 1px #ffffff73,
+    1px 0 3px #1728bd66;
 }
 .check-progress p {
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   color: #626979;
   font-size: 12px;
 }
