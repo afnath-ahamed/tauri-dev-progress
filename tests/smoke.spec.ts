@@ -360,19 +360,19 @@ test("phase 05 adapts architecture guidance to the selected project", async ({
   await page.goto("/");
   const phase = page.locator(".architecture-phase");
   await expect(phase.getByText("PHASE 05", { exact: true })).toBeVisible();
-  await expect(phase.locator(".architecture-boundaries article")).toHaveCount(
-    10,
+
+  const guide = phase.locator(".architecture-guide");
+  await expect(guide.locator("summary")).toHaveCount(13);
+  await expect(guide.getByText("React presentation")).toBeVisible();
+  await guide.getByText("05 / Target folder map").click();
+  await expect(phase).not.toContainText("{{local_directory}}");
+  await page
+    .locator("#local-directory")
+    .fill("D:\\Projects\\prompt-library-studio");
+  await expect(phase.locator(".repository-request code")).toContainText(
+    "dashboard, prompts",
   );
-  await expect(phase.locator(".architecture-modes article")).toHaveCount(3);
-  await expect(
-    phase.getByRole("heading", { name: "03 / System flow" }),
-  ).toBeVisible();
-  await expect(
-    phase.getByRole("heading", { name: "10 / Prompt Library Studio examples" }),
-  ).toBeVisible();
-  await expect(
-    phase.getByRole("heading", { name: "08 / Synchronization lifecycle" }),
-  ).toBeVisible();
+  await page.locator("#local-directory").clear();
   const folderMap = phase.getByRole("button", {
     name: "Copy target folder map",
   });
@@ -385,9 +385,6 @@ test("phase 05 adapts architecture guidance to the selected project", async ({
   await page
     .getByRole("textbox", { name: "Project name" })
     .fill("future-project");
-  await expect(
-    phase.getByRole("heading", { name: "10 / Prompt Library Studio examples" }),
-  ).toHaveCount(0);
   await expect(phase.locator(".architecture-guide .code-body")).toContainText(
     "future-project/",
   );
@@ -399,6 +396,7 @@ test("phase 05 adapts architecture guidance to the selected project", async ({
     .getByRole("textbox", { name: "Local directory" })
     .fill("D:\\Projects\\future-project");
   const prompt = phase.locator(".repository-request code");
+  await expect(prompt).not.toContainText("dashboard, prompts");
   await expect(prompt).toContainText("future-project");
   await expect(prompt).toContainText("D:\\Projects\\future-project");
   await expect(prompt).toContainText("Do not implement business features");
@@ -414,6 +412,11 @@ test("phase 05 adapts architecture guidance to the selected project", async ({
     ),
   ).toBe(await prompt.textContent());
   await page.setViewportSize({ width: 390, height: 844 });
+  await guide
+    .locator("details")
+    .evaluateAll((items) =>
+      items.forEach((item) => item.setAttribute("open", "")),
+    );
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

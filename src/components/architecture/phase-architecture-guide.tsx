@@ -3,91 +3,166 @@
 import { CopyButton } from "@/components/architecture/copy-button";
 
 const principles = [
-  ["Modular monolith", "One desktop application with clear internal modules."],
-  ["Feature-first frontend", "Keep each capability's UI and state together."],
   [
-    "Domain-oriented Rust",
-    "Group business rules by capability, behind thin commands.",
+    "Modular Monolith",
+    "Maintain a modular, independently deployable desktop application",
+  ],
+  ["Feature-Based Architecture", "Organize frontend functionality"],
+  ["Domain-Oriented Modular Architecture", "Organize backend business modules"],
+  [
+    "Layered Architecture",
+    "Separate business logic, communication and infrastructure",
+  ],
+  ["Local-First Architecture", "Support full offline functionality"],
+  [
+    "Cloud-Enabled Architecture",
+    "Support optional online storage and synchronization",
   ],
   [
-    "Local-first",
-    "The working copy remains usable without an account or network.",
+    "Repository Pattern",
+    "Separate business logic from persistence implementations",
   ],
-  ["Optional cloud", "Sync selected data only after the user enables it."],
-  [
-    "Repository and adapter boundaries",
-    "Separate business rules from storage and external services when needed.",
-  ],
-  ["Transactional outbox", "Record sync work atomically with local edits."],
+  ["Adapter Pattern", "Support different AI and cloud service providers"],
+  ["Outbox Pattern", "Track local changes awaiting cloud synchronization"],
+  ["Dependency Inversion", "Reduce infrastructure coupling"],
+  ["Separation of Concerns", "Maintain clear module responsibilities"],
 ];
-
 const technology = [
+  ["Desktop framework", "Tauri 2", "Foundation"],
+  ["Frontend", "React", "Foundation"],
+  ["Frontend language", "TypeScript", "Foundation"],
+  ["Build tool", "Vite", "Foundation"],
+  ["Styling", "Tailwind CSS v4", "Phase 06"],
+  ["UI components", "shadcn/ui", "Phase 06"],
+  ["Backend language", "Rust", "Foundation"],
+  ["Local database", "SQLite", "Planned"],
+  ["Local database access", "SQLx", "Planned"],
+  ["Cloud database", "PostgreSQL", "Optional cloud"],
+  ["Cloud backend platform", "Supabase", "Optional cloud"],
+  ["Cloud authentication", "Supabase Auth", "Optional cloud"],
+  ["Cloud file storage", "Supabase Storage", "Optional cloud"],
+  ["Realtime notifications", "Supabase Realtime", "Optional cloud"],
   [
-    "Desktop and frontend",
-    "Tauri 2 · React · TypeScript · Vite · pnpm",
-    "Current foundation",
-  ],
-  [
-    "Styling and UI",
-    "Tailwind CSS v4 · shadcn/ui",
-    "Later design-system phase",
-  ],
-  ["Local data", "SQLite · SQLx", "Planned persistence phase"],
-  [
+    "Cloud authorization",
+    "PostgreSQL Row-Level Security (RLS)",
     "Optional cloud",
-    "Supabase PostgreSQL · Auth · Storage · optional Realtime",
-    "Planned only if needed",
   ],
+  ["Synchronization", "Rust-based synchronization engine", "Optional cloud"],
   [
-    "Sync and security",
-    "Rust sync engine · OS credential store or Stronghold · RLS",
-    "Future implementation",
-  ],
-];
-
-const frontend = [
-  ["src/app/", "Application startup, layouts, routing, and providers."],
-  ["src/features/", "Feature-owned screens, components, state, and services."],
-  ["src/shared/", "Code proven useful across features."],
-  [
-    "src/infrastructure/tauri/",
-    "Typed IPC calls and frontend error translation.",
-  ],
-  [
-    "src/assets/ and src/styles/",
-    "Static resources and global visual foundations.",
-  ],
-];
-
-const backend = [
-  ["src-tauri/src/app/", "Lifecycle and managed state."],
-  ["src-tauri/src/commands/", "Thin, validated Tauri IPC entry points."],
-  ["src-tauri/src/modules/", "Business rules and use cases."],
-  ["src-tauri/src/infrastructure/database/", "Future local persistence."],
-  ["src-tauri/src/infrastructure/cloud/", "Future cloud client boundary."],
-  [
-    "src-tauri/src/infrastructure/credentials/",
-    "Secure token and credential storage.",
-  ],
-  ["src-tauri/src/shared/", "Common errors and utilities."],
-];
-
-const dataPlacement = [
-  [
-    "Prompts, folders, tags, revisions, templates",
-    "Local working data",
-    "Selected records, when sync is enabled",
-  ],
-  ["Test results and execution history", "Local", "Optional, by user choice"],
-  ["Preferences", "Local", "Selected non-sensitive settings"],
-  ["Sync outbox", "Local only", "Never copied as user content"],
-  [
-    "AI keys and session tokens",
     "Secure credential storage",
-    "Never synchronized as ordinary records",
+    "OS credential storage or Tauri Stronghold",
+    "Planned",
   ],
+  ["Desktop communication", "Tauri IPC", "Foundation"],
+  ["Cloud communication", "HTTPS / REST APIs", "Optional cloud"],
+  ["Package manager", "pnpm", "Foundation"],
+  ["Version control", "Git + GitHub", "Foundation"],
 ];
-
+const frontend = [
+  ["app/", "Application initialization, routing and layouts"],
+  ["features/", "Independent business functionality"],
+  ["shared/", "Reusable components, hooks, utilities and types"],
+  ["infrastructure/tauri/", "Centralized typed IPC communication"],
+  ["assets/", "Static resources"],
+  ["styles/", "Global styles and design tokens"],
+];
+const backend = [
+  ["app/", "Application lifecycle and managed state"],
+  ["commands/", "Tauri IPC entry points"],
+  ["modules/", "Business domains and use cases"],
+  ["infrastructure/database/", "Local SQLite persistence"],
+  ["infrastructure/cloud/", "Cloud backend integration"],
+  ["infrastructure/providers/", "AI provider implementations"],
+  ["infrastructure/credentials/", "Secure credential storage"],
+  ["infrastructure/filesystem/", "Local file operations"],
+  ["infrastructure/network/", "Network connectivity and HTTP utilities"],
+  ["shared/", "Common errors and utilities"],
+];
+const dataPlacement = [
+  ["Prompts", "Yes", "Yes"],
+  ["Folders", "Yes", "Yes"],
+  ["Tags", "Yes", "Yes"],
+  ["Prompt revisions", "Yes", "Yes"],
+  ["Templates", "Yes", "Yes"],
+  ["Variables", "Yes", "Yes"],
+  ["Test cases", "Yes", "Yes"],
+  ["Test results", "Yes", "Optional"],
+  ["Execution history", "Yes", "Optional"],
+  ["User preferences", "Yes", "Selected preferences"],
+  ["User accounts", "Session metadata only", "Supabase Auth"],
+  ["AI API keys", "Credential vault only", "Never"],
+  ["Synchronization outbox", "Yes", "No"],
+  ["Synchronization metadata", "Yes", "Yes"],
+  ["Backup files", "Local files", "Optional object storage"],
+];
+const syncRules = [
+  ["Offline-first writes", "Continue working without internet"],
+  ["Transactional outbox", "Prevent untracked local changes"],
+  ["Incremental synchronization", "Transfer only relevant changes"],
+  ["Idempotent operations", "Prevent duplicate processing"],
+  ["Retry mechanism", "Recover from temporary failures"],
+  ["Exponential backoff", "Avoid excessive retry requests"],
+  ["Conflict detection", "Identify concurrent changes"],
+  ["Conflict resolution", "Prevent silent data loss"],
+  ["Deletion tombstones", "Synchronize deleted records"],
+  ["Sync checkpoints", "Resume interrupted synchronization"],
+  ["Account isolation", "Prevent cross-account data leakage"],
+  ["Manual synchronization", "Allow user-controlled synchronization"],
+  ["Automatic synchronization", "Synchronize when enabled and available"],
+];
+const auth = [
+  ["Local guest mode", "No authentication required"],
+  ["Cloud registration", "Optional"],
+  ["Cloud login", "Optional"],
+  ["Email verification", "Supported"],
+  ["Password recovery", "Supported"],
+  ["Session management", "Secure token handling"],
+  ["Logout", "Clear active credentials and isolate account data"],
+  ["Offline access", "Allow appropriate access to existing local data"],
+  ["Account deletion", "Explicit confirmation and controlled data removal"],
+];
+const security = [
+  ["Cloud data isolation", "PostgreSQL Row-Level Security"],
+  ["Authentication", "Supabase Auth"],
+  ["API key protection", "OS credential storage or Tauri Stronghold"],
+  ["Session protection", "Secure token storage"],
+  ["Network security", "HTTPS/TLS"],
+  ["Input validation", "Frontend and Rust backend validation"],
+  ["Desktop permissions", "Least-privilege Tauri capabilities"],
+  ["Cloud authorization", "RLS and server-side validation"],
+  ["Secret management", "Environment configuration and secure storage"],
+  ["Account separation", "Account-scoped local and remote data"],
+  ["Sensitive logging", "Never log credentials or tokens"],
+  ["Cloud privacy", "Explicit user opt-in"],
+  ["AI privacy", "User-initiated AI execution"],
+  ["Backup security", "Exclude credentials and authentication tokens"],
+];
+const projectModules = [
+  ["Authentication", "Optional cloud account authentication"],
+  ["Dashboard", "Workspace overview"],
+  ["Prompts", "Prompt lifecycle management"],
+  ["Organization", "Folders, tags, search and filtering"],
+  ["Editor", "Editing, autosave and recovery"],
+  ["Revisions", "Version history and restoration"],
+  ["Templates", "Variables, presets and rendering"],
+  ["Playground", "AI execution and comparison"],
+  ["Improvement", "AI-assisted prompt improvement"],
+  ["Testing", "Test cases and evaluation"],
+  ["Providers", "AI provider configuration"],
+  ["Synchronization", "Local and cloud data synchronization"],
+  ["Account", "Cloud account management"],
+  ["Settings", "Application preferences"],
+  ["Backup", "Local and optional cloud backup"],
+];
+const documents = [
+  ["README.md", "Project overview and setup"],
+  ["docs/architecture.md", "Overall system architecture"],
+  ["docs/development.md", "Engineering standards"],
+  ["docs/database.md", "Local and cloud database architecture"],
+  ["docs/synchronization.md", "Synchronization design and conflict policies"],
+  ["docs/security.md", "Security and privacy architecture"],
+  ["docs/decisions/", "Architecture Decision Records"],
+];
 const generalDataPlacement = [
   [
     "Primary records",
@@ -100,72 +175,6 @@ const generalDataPlacement = [
     "Secrets and session tokens",
     "Secure credential storage",
     "Never synchronized as ordinary records",
-  ],
-];
-
-const syncSteps = [
-  ["01", "Validate", "Rust checks the requested change."],
-  [
-    "02",
-    "Save locally",
-    "Write the record and outbox event in one SQLite transaction.",
-  ],
-  ["03", "Continue working", "Update the interface immediately, even offline."],
-  [
-    "04",
-    "Synchronize",
-    "When enabled, authenticated, and online, push and pull incremental changes.",
-  ],
-  [
-    "05",
-    "Reconcile",
-    "Apply authorization, idempotency, retries, tombstones, checkpoints, and conflict rules.",
-  ],
-];
-
-const security = [
-  ["Desktop", "Least-privilege Tauri capabilities and validated IPC."],
-  ["Cloud", "Account-scoped access, server validation, and PostgreSQL RLS."],
-  [
-    "Secrets",
-    "Secure OS storage; no service-role key or database password in the app.",
-  ],
-  [
-    "Privacy",
-    "Opt-in sync, user-initiated AI, and backups without credentials.",
-  ],
-];
-
-const documents = [
-  ["README.md", "Project overview and setup."],
-  ["docs/architecture.md", "Actual structure and module boundaries."],
-  ["docs/development.md", "Conventions and verification workflow."],
-  ["docs/database.md", "Planned local and optional remote persistence."],
-  [
-    "docs/synchronization.md",
-    "Outbox, conflicts, retries, and account isolation.",
-  ],
-  [
-    "docs/security.md",
-    "Credentials, capabilities, authorization, and privacy.",
-  ],
-  ["docs/decisions/", "Significant architecture decisions when justified."],
-];
-
-const projectModules = [
-  [
-    "Prompts and organization",
-    "Creation, folders, tags, search, and filtering.",
-  ],
-  [
-    "Editor, revisions, templates",
-    "Editing, history, variables, and rendering.",
-  ],
-  ["Playground, improvement, testing", "Optional AI execution and evaluation."],
-  ["Auth, sync, account", "Optional cloud identity and cross-device data."],
-  [
-    "Dashboard, providers, settings, backup",
-    "Workspace overview and supporting workflows.",
   ],
 ];
 
@@ -212,7 +221,11 @@ const targetStructure = (projectName: string, isPromptLibrary: boolean) =>
   isPromptLibrary
     ? `${projectName}/
 ├── src/
-│   ├── app/                      # App.tsx, routes.tsx, providers.tsx, layouts/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── routes.tsx
+│   │   ├── providers.tsx
+│   │   └── layouts/
 │   ├── features/
 │   │   ├── auth/                 # optional cloud identity
 │   │   ├── dashboard/            # workspace overview
@@ -238,15 +251,20 @@ const targetStructure = (projectName: string, isPromptLibrary: boolean) =>
 │   │   ├── types/
 │   │   ├── constants/
 │   │   └── utils/
-│   ├── infrastructure/tauri/     # client.ts, errors.ts
+│   ├── infrastructure/tauri/
+│   │   ├── client.ts
+│   │   └── errors.ts
 │   ├── assets/
 │   ├── styles/
 │   ├── main.tsx
 │   └── vite-env.d.ts
 ├── src-tauri/
 │   ├── src/
-│   │   ├── app/                  # mod.rs, state.rs
-│   │   ├── commands/             # mod.rs and thin IPC commands
+│   │   ├── app/
+│   │   │   ├── mod.rs
+│   │   │   └── state.rs
+│   │   ├── commands/
+│   │   │   └── mod.rs
 │   │   ├── modules/
 │   │   │   ├── auth/
 │   │   │   ├── prompts/
@@ -262,12 +280,18 @@ const targetStructure = (projectName: string, isPromptLibrary: boolean) =>
 │   │   │   └── backup/
 │   │   ├── infrastructure/
 │   │   │   ├── database/sqlite/
-│   │   │   ├── cloud/supabase/    # client.rs, auth.rs, storage.rs, realtime.rs
+│   │   │   ├── cloud/supabase/
+│   │   │   │   ├── client.rs
+│   │   │   │   ├── auth.rs
+│   │   │   │   ├── storage.rs
+│   │   │   │   └── realtime.rs
 │   │   │   ├── providers/
 │   │   │   ├── credentials/
 │   │   │   ├── filesystem/
 │   │   │   └── network/
-│   │   ├── shared/               # error.rs, utils.rs
+│   │   ├── shared/
+│   │   │   ├── error.rs
+│   │   │   └── utils.rs
 │   │   ├── lib.rs
 │   │   └── main.rs
 │   ├── migrations/               # future local database migrations
@@ -309,7 +333,8 @@ const targetStructure = (projectName: string, isPromptLibrary: boolean) =>
 │   ├── features/                 # modules derived from this project's requirements
 │   ├── shared/                   # cross-feature components, hooks, types, utils
 │   ├── infrastructure/tauri/     # typed IPC boundary
-│   ├── assets/ and styles/
+│   ├── assets/
+│   ├── styles/
 │   └── main.tsx
 ├── src-tauri/
 │   ├── src/
@@ -336,39 +361,33 @@ export function PhaseArchitectureGuide({
 }: {
   projectName: string;
 }) {
-  const isPromptLibrary = projectName.trim() === "prompt-library-studio";
+  const isPromptLibrary =
+    projectName.trim().toLowerCase() === "prompt-library-studio";
   const structure = targetStructure(
-    projectName.trim() || "{{project_name}}",
+    projectName.trim() || "your-project",
     isPromptLibrary,
   );
 
   return (
     <div className="architecture-guide">
-      <div className="architecture-guide-heading">
-        <span className="notes-kicker">ARCHITECTURE GUIDE</span>
-        <h3>How the pieces fit together</h3>
-        <p>
-          A target design for the selected project. Phase 05 establishes useful
-          boundaries and documentation; later phases implement the services.
-        </p>
-      </div>
-      <div className="architecture-guide-section">
-        <h4>01 / Design principles</h4>
-        <GuideTable headings={["Principle", "Purpose"]} rows={principles} />
-      </div>
-      <div className="architecture-guide-section">
-        <h4>02 / Technology by stage</h4>
+      <p className="architecture-scope">
+        Use this target design to plan the work. Create folders only when they
+        contain working code or documentation. Database setup, sign-in and sync
+        come later.
+      </p>
+      <details className="architecture-guide-section">
+        <summary>01 / Architecture decisions</summary>
+        <GuideTable headings={["Pattern", "Purpose"]} rows={principles} />
+      </details>
+      <details className="architecture-guide-section">
+        <summary>02 / Technology by stage</summary>
         <GuideTable
-          headings={["Layer", "Technology", "When"]}
+          headings={["Layer", "Technology", "Stage"]}
           rows={technology}
         />
-        <p className="architecture-guide-note">
-          Supabase is a proposed cloud platform for projects that need accounts
-          and sync. These services are not installed in this phase.
-        </p>
-      </div>
-      <div className="architecture-guide-section">
-        <h4>03 / System flow</h4>
+      </details>
+      <details className="architecture-guide-section" open>
+        <summary>03 / System flow</summary>{" "}
         <div
           className="architecture-system-flow"
           aria-label="Application layers"
@@ -395,12 +414,33 @@ export function PhaseArchitectureGuide({
           </div>
         </div>
         <p className="architecture-guide-note">
-          AI provider adapters are a separate optional integration. The frontend
-          never reads the database or credentials directly.
+          {isPromptLibrary
+            ? "When you save a prompt, React sends the edit to Rust. Rust validates it and saves it locally. Only selected records enter the sync queue. Sending a prompt to an AI provider requires a separate user action."
+            : "Rust validates edits and saves them locally. Only records selected for sync enter the queue. The interface never reads credentials or the database directly."}
         </p>
-      </div>
-      <div className="architecture-guide-section">
-        <h4>04 / Target folder map</h4>
+      </details>
+      <details className="architecture-guide-section">
+        <summary>04 / Workspace modes</summary>
+        <div className="architecture-flow-branches">
+          <div>
+            <strong>Local workspace</strong>
+            <p>
+              Start without an account. Edit, review history and back up data on
+              this device.
+            </p>
+          </div>
+          <div>
+            <strong>Optional cloud workspace</strong>
+            <p>
+              Sign in and select what to sync. Continue working offline and
+              resume transfers when connected. Backups need their own restore
+              policy.
+            </p>
+          </div>
+        </div>
+      </details>
+      <details className="architecture-guide-section">
+        <summary>05 / Target folder map</summary>
         <p>Use this as a map, not a command to create empty directories.</p>
         <div className="code-card">
           <div className="code-head">
@@ -411,73 +451,130 @@ export function PhaseArchitectureGuide({
             <code>{structure}</code>
           </pre>
         </div>
-      </div>
-      <div className="architecture-guide-section architecture-guide-pair">
-        <div>
-          <h4>05 / Frontend ownership</h4>
-          <GuideTable headings={["Path", "Responsibility"]} rows={frontend} />
-        </div>
-        <div>
-          <h4>06 / Rust ownership</h4>
-          <GuideTable headings={["Path", "Responsibility"]} rows={backend} />
-        </div>
-      </div>
-      <div className="architecture-guide-section">
-        <h4>07 / Where data belongs</h4>
+      </details>
+      <details className="architecture-guide-section">
+        <summary>06 / Frontend architecture</summary>
         <GuideTable
-          headings={["Data", "On device", "Optional cloud"]}
-          rows={isPromptLibrary ? dataPlacement : generalDataPlacement}
+          headings={["Under src/", "Responsibility"]}
+          rows={frontend}
         />
         <p className="architecture-guide-note">
-          Local and cloud schemas may differ. Record IDs, ownership, versions,
-          and sync metadata must remain compatible.
+          Keep screens, hooks, services, state and tests together. Export a
+          public interface through index.ts. Shared code must never import a
+          feature.
         </p>
-      </div>
-      <div className="architecture-guide-section">
-        <h4>08 / Synchronization lifecycle</h4>
+        {isPromptLibrary && (
+          <pre className="example-tree">
+            {
+              "features/prompts/\n├── components/\n├── pages/\n├── hooks/\n├── services/\n├── store/\n├── types/\n├── schemas/\n├── utils/\n├── tests/\n└── index.ts"
+            }
+          </pre>
+        )}
+      </details>
+      <details className="architecture-guide-section">
+        <summary>07 / Rust architecture</summary>
+        <GuideTable
+          headings={["Under src-tauri/src/", "Responsibility"]}
+          rows={backend}
+        />
+        <p className="architecture-guide-note">
+          Commands validate input and call domain services. Keep the sync engine
+          independent so each feature can save locally without handling network
+          retries.
+        </p>
+        <pre className="example-tree">
+          {isPromptLibrary ? "modules/prompts/" : "modules/example/"}
+          {
+            "\n├── mod.rs\n├── model.rs\n├── dto.rs\n├── service.rs\n├── repository.rs\n├── validation.rs\n└── tests.rs\n\nmodules/sync/\n├── mod.rs\n├── engine.rs\n├── outbox.rs\n├── pull.rs\n├── push.rs\n├── conflicts.rs\n├── retry.rs\n├── state.rs\n├── model.rs\n└── tests.rs"
+          }
+        </pre>
+      </details>
+      <details className="architecture-guide-section">
+        <summary>08 / Local and cloud data</summary>
+        <p>
+          SQLite holds working records. Supabase PostgreSQL receives authorized
+          records after opt-in. Keep IDs, ownership, versions and deletion
+          markers compatible across separate migrations.
+        </p>
+        <GuideTable
+          headings={["Data", "Device", "Cloud after opt-in"]}
+          rows={isPromptLibrary ? dataPlacement : generalDataPlacement}
+        />
+      </details>
+      <details className="architecture-guide-section">
+        <summary>09 / Synchronization lifecycle</summary>
+        <p>
+          For a workspace with sync enabled, follow each edit through seven
+          steps.
+        </p>
         <ol className="architecture-sync-steps">
-          {syncSteps.map(([number, title, detail]) => (
-            <li key={number}>
-              <span>{number}</span>
-              <div>
-                <strong>{title}</strong>
-                <p>{detail}</p>
-              </div>
+          {[
+            "Create, edit or delete a record.",
+            "Validate the change in Rust.",
+            "Save the record and outbox entry in one SQLite transaction.",
+            "Refresh the interface after the local commit.",
+            "Push pending changes when signed in and online.",
+            "Check ownership and versions before applying changes remotely.",
+            "Confirm delivery, pull remote edits and advance the checkpoint.",
+          ].map((step, i) => (
+            <li key={step}>
+              <span>0{i + 1}</span>
+              {step}
             </li>
           ))}
         </ol>
         <p className="architecture-guide-note">
-          Realtime can announce remote changes, but reliable sync still needs
-          reconciliation and conflict handling.
+          If two devices edit the same version, preserve both revisions for
+          review. Realtime notifications can trigger a pull. Reconcile after
+          reconnecting even if no notification arrived.
         </p>
-      </div>
-      <div className="architecture-guide-section">
-        <h4>09 / Accounts and security</h4>
+        <GuideTable headings={["Capability", "Purpose"]} rows={syncRules} />
+      </details>
+      <details className="architecture-guide-section">
+        <summary>10 / Authentication and accounts</summary>
         <p>
-          Launch into a local workspace without signing in. A user may later opt
-          into a cloud workspace and migrate selected data without losing
-          offline access. Keep each account and workspace isolated.
+          Start locally or sign in with Supabase Auth. Before linking a local
+          workspace, confirm the destination account and keep the local copy
+          until reconciliation succeeds.
         </p>
-        <GuideTable headings={["Boundary", "Rule"]} rows={security} />
-      </div>
-      {isPromptLibrary && (
-        <div className="architecture-guide-section">
-          <h4>10 / Prompt Library Studio examples</h4>
+        <GuideTable headings={["Action", "Policy"]} rows={auth} />
+      </details>
+      <details className="architecture-guide-section">
+        <summary>11 / Security and privacy</summary>
+        <GuideTable headings={["Boundary", "Control"]} rows={security} />
+        <p className="architecture-guide-note">
+          Keep service-role keys and database passwords out of distributed apps.
+          Exclude secrets from source control, logs and backups.
+        </p>
+      </details>
+      <details className="architecture-guide-section">
+        <summary>12 / Functional modules</summary>
+        {isPromptLibrary ? (
+          <>
+            <p>
+              Prompt Library Studio can share Rust services across screens. For
+              example, the editor uses both prompts and revisions.
+            </p>
+            <GuideTable
+              headings={["Module", "Purpose"]}
+              rows={projectModules}
+            />
+          </>
+        ) : (
           <p>
-            Candidate modules for this project, introduced only when their
-            functionality is built. Other projects should derive modules from
-            their own requirements.
+            Identify the actions users take in this project. Group related
+            screens by task and share Rust services when they enforce the same
+            rules. Add account and sync modules only if the project needs them.
           </p>
-          <GuideTable
-            headings={["Module group", "Responsibility"]}
-            rows={projectModules}
-          />
-        </div>
-      )}
-      <div className="architecture-guide-section">
-        <h4>{isPromptLibrary ? "11" : "10"} / Architecture documents</h4>
-        <GuideTable headings={["Document", "Purpose"]} rows={documents} />
-      </div>
+        )}
+      </details>
+      <details className="architecture-guide-section">
+        <summary>13 / Architecture documentation</summary>
+        <GuideTable
+          headings={["Document", "Responsibility"]}
+          rows={documents}
+        />
+      </details>
     </div>
   );
 }
