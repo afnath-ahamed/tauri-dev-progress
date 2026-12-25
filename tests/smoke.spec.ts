@@ -351,3 +351,47 @@ test("phase 04 prepares desktop launch verification", async ({
     ),
   ).toBe(true);
 });
+
+test("phase 05 adapts architecture guidance to the selected project", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const phase = page.locator(".architecture-phase");
+  await expect(phase.getByText("PHASE 05")).toBeVisible();
+  await expect(phase.locator(".architecture-boundaries article")).toHaveCount(
+    10,
+  );
+  await expect(phase.locator(".architecture-modes article")).toHaveCount(3);
+  const copy = phase.getByRole("button", { name: "Copy architecture request" });
+  await expect(copy).toBeDisabled();
+  await page
+    .getByRole("textbox", { name: "Project name" })
+    .fill("future-project");
+  await page
+    .locator(".repository-phase")
+    .getByRole("textbox", { name: "Local directory" })
+    .fill("D:\\Projects\\future-project");
+  const prompt = phase.locator(".repository-request code");
+  await expect(prompt).toContainText("future-project");
+  await expect(prompt).toContainText("D:\\Projects\\future-project");
+  await expect(prompt).toContainText("Do not implement business features");
+  await expect(prompt).toContainText("transactional outbox");
+  await expect(prompt).toContainText("user opt-in for cloud sync");
+  await expect(prompt).toContainText("Do not build the sync engine");
+  await expect(copy).toBeEnabled();
+  await copy.click();
+  expect(
+    (await page.evaluate(() => navigator.clipboard.readText())).replace(
+      /\r\n?/g,
+      "\n",
+    ),
+  ).toBe(await prompt.textContent());
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

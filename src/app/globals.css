@@ -399,7 +399,100 @@ body:has(.blank-home) .skip {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.architecture-phase {
+  padding-top: 0;
+}
+.architecture-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.architecture-targets > div,
+.architecture-boundaries article {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dce1f1;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fff, #fafbff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #dce1ef,
+    0 7px 16px #202b6810;
+}
+.architecture-targets span,
+.architecture-targets code {
+  display: block;
+  margin-bottom: 10px;
+}
+.architecture-targets span {
+  color: #626979;
+  font-size: 12px;
+}
+.architecture-targets code,
+.architecture-boundaries code {
+  color: #1728ce;
+  font:
+    600 12px var(--font-mono),
+    ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.architecture-boundaries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.architecture-boundaries h4 {
+  margin: 0 0 9px;
+  font-size: 15px;
+}
+.architecture-boundaries p {
+  margin: 12px 0 0;
+  color: #626979;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.architecture-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.architecture-modes article {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #cdd3ec;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f9faff, #eef1ff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 0 #d1d7ee,
+    0 12px 22px #202b6812;
+}
+.architecture-modes h4 {
+  margin: 0 0 9px;
+  font-size: 15px;
+}
+.architecture-modes p {
+  margin: 0;
+  color: #626979;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.architecture-scope {
+  margin: 22px 0;
+  color: #626979;
+  font-size: 13px;
+  line-height: 1.6;
+}
 @media (max-width: 850px) {
+  .architecture-boundaries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .architecture-modes {
+    grid-template-columns: 1fr;
+  }
   .notes-section {
     padding: 72px 28px;
   }
@@ -428,6 +521,10 @@ body:has(.blank-home) .skip {
   }
 }
 @media (max-width: 560px) {
+  .architecture-targets,
+  .architecture-boundaries {
+    grid-template-columns: 1fr;
+  }
   .notes-section {
     padding: 55px 20px;
   }
