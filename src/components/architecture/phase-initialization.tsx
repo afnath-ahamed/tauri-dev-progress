@@ -1,5 +1,6 @@
 import { CopyButton } from "@/components/architecture/copy-button";
 import { PrerequisiteChecklist } from "@/components/architecture/prerequisite-checklist";
+import { ProjectSettings } from "@/components/architecture/project-settings";
 import { ExternalLink, Link2, Terminal } from "lucide-react";
 
 const tools = [
@@ -87,18 +88,6 @@ const completeVerificationCommand = [
   'Write-Host "`n===== VERIFICATION FINISHED =====" -ForegroundColor Cyan',
 ].join("\n");
 
-const settings = [
-  { label: "Project name", value: "prompt-library-studio", mono: true },
-  { label: "Desktop framework", value: "Tauri 2" },
-  { label: "Frontend", value: "React" },
-  { label: "Language", value: "TypeScript" },
-  { label: "Backend", value: "Rust" },
-  { label: "Package manager", value: "pnpm" },
-  { label: "Build tool", value: "Vite" },
-  { label: "Version control", value: "Git" },
-  { label: "Repository", value: "Private GitHub" },
-];
-
 export function PhaseInitialization() {
   return (
     <section className="phase-section" aria-labelledby="phase-title">
@@ -179,28 +168,7 @@ export function PhaseInitialization() {
             </p>
           </div>
         </div>
-        <table className="settings-table">
-          <thead>
-            <tr>
-              <th scope="col">Configuration</th>
-              <th scope="col">Selection</th>
-            </tr>
-          </thead>
-          <tbody>
-            {settings.map((item) => (
-              <tr key={item.label}>
-                <td>{item.label}</td>
-                <td>
-                  {item.mono ? (
-                    <code className="settings-mono">{item.value}</code>
-                  ) : (
-                    item.value
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ProjectSettings />
       </div>
       <p className="phase-note">
         <Link2 size={14} aria-hidden="true" />

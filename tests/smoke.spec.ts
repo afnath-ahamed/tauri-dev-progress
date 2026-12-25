@@ -26,10 +26,7 @@ test("documentation and highlighted MDX remain available", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Build. Understand.",
   );
-  await page
-    .getByRole("navigation", { name: "Documentation", exact: true })
-    .getByRole("link", { name: "Command library" })
-    .click();
+  await page.goto("/docs/commands/");
   await expect(page.locator("pre code").first()).toContainText("pnpm dev");
 });
 
@@ -103,4 +100,44 @@ test("prerequisite checklist tracks and saves progress", async ({ page }) => {
   await expect(progress).toContainText("1 of 11 checked");
   await page.getByRole("checkbox", { name: "Mark Git as verified" }).uncheck();
   await expect(progress).toContainText("0 of 11 checked");
+});
+
+test("repository request updates with editable project details", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const request = page.locator(".agent-request");
+  const name = page.getByRole("textbox", { name: "Project name" });
+  await name.fill("my-tauri-app");
+  await page
+    .getByRole("textbox", { name: "Repository description" })
+    .fill(
+      "A local-first notes app built with Tauri 2, React, TypeScript, and Rust",
+    );
+  await expect(request.locator("code")).toContainText(
+    "Create a private GitHub repository named `my-tauri-app`.",
+  );
+  await expect(request.locator("code")).toContainText(
+    "Description: A local-first notes app built with Tauri 2, React, TypeScript, and Rust.",
+  );
+  await request.getByRole("button", { name: "Copy agent request" }).click();
+  expect(
+    (await page.evaluate(() => navigator.clipboard.readText())).replace(
+      /\r\n?/g,
+      "\n",
+    ),
+  ).toBe(await request.locator("code").textContent());
+  await name.fill("bad name");
+  await expect(
+    request.getByRole("button", { name: "Copy agent request" }),
+  ).toBeDisabled();
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });

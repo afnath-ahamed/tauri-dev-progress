@@ -1048,6 +1048,10 @@ footer {
   border-color: #6670dc;
   color: #1118b5;
 }
+.code-copy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .code-body {
   margin: 0;
   padding: 4px 16px 18px;
@@ -1242,6 +1246,73 @@ footer {
   color: #252935;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
+}
+.settings-input {
+  width: min(100%, 320px);
+  padding: 8px 11px;
+  border: 1px solid #d9ddf0;
+  border-radius: 8px;
+  background: #f7f7ff;
+  color: #252935;
+  font:
+    12px var(--font-mono),
+    ui-monospace,
+    monospace;
+}
+.settings-input[aria-invalid="true"] {
+  border-color: #bd4157;
+}
+.settings-error {
+  display: block;
+  margin-top: 6px;
+  color: #a12e43;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.agent-request {
+  margin: 26px 0 18px;
+  padding-top: 24px;
+  border-top: 1px solid #e6e8f3;
+}
+.agent-request h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.agent-request p {
+  margin: 0 0 20px;
+  color: #626979;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.agent-request label {
+  display: block;
+  margin-bottom: 7px;
+  color: #3d4252;
+  font-size: 12px;
+  font-weight: 700;
+}
+.agent-request textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border: 1px solid #d9ddf0;
+  border-radius: 8px;
+  background: #fff;
+  color: #252935;
+  font:
+    13px/1.5 var(--font-sans),
+    sans-serif;
+  resize: vertical;
+}
+.agent-request .code-card {
+  border: 1px solid #e0e3ed;
+}
+.agent-request .code-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #3d4252;
 }
 @media (max-width: 850px) {
   .phase-section {

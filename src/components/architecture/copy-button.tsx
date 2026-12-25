@@ -3,7 +3,15 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({
+  text,
+  label = "Copy commands",
+  disabled = false,
+}: {
+  text: string;
+  label?: string;
+  disabled?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -16,11 +24,12 @@ export function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       className="code-copy"
+      disabled={disabled}
       onClick={async () => {
         await navigator.clipboard.writeText(text);
         setCopied(true);
       }}
-      aria-label={copied ? "Copied" : "Copy commands"}
+      aria-label={copied ? "Copied" : label}
     >
       {copied ? (
         <Check size={15} aria-hidden="true" />
