@@ -51,3 +51,19 @@ test("architecture notes fit mobile and respond to keyboard", async ({
     ),
   ).toBe(true);
 });
+
+test("prerequisite checks have individual copyable commands", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const checks = page.locator(".check-item");
+  await expect(checks).toHaveCount(11);
+  await expect(checks.nth(8).locator("code")).toContainText("vswhere.exe");
+  await expect(checks.nth(9).locator("code")).toContainText(
+    "EdgeUpdate\\Clients",
+  );
+  await expect(checks.nth(10).locator("code")).toHaveText("rustup show");
+  await expect(
+    checks.nth(9).getByRole("button", { name: "Copy commands" }),
+  ).toBeVisible();
+});

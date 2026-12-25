@@ -1061,6 +1061,34 @@ footer {
   display: block;
   white-space: pre;
 }
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 14px;
+}
+.check-item + .check-item {
+  margin-top: 28px;
+}
+.check-item h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.check-item .code-card {
+  margin: 0;
+  border: 1px solid #e0e3ed;
+  background: #f1f2f6;
+}
+.check-item .code-body {
+  white-space: pre;
+  padding-top: 8px;
+}
+.check-note {
+  color: #626979;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
 .settings-table {
   width: 100%;
   margin: 6px 0 18px;

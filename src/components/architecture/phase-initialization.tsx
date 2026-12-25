@@ -34,15 +34,38 @@ const tools = [
   },
 ];
 
-const checkCommands = [
-  "git --version",
-  "node -v",
-  "npm -v",
-  "pnpm -v",
-  "rustc --version",
-  "cargo --version",
-  "rustup --version",
-  "code --version",
+const checks = [
+  { name: "Git", command: "git --version" },
+  { name: "Node.js", command: "node -v" },
+  { name: "npm", command: "npm -v" },
+  { name: "pnpm", command: "pnpm -v" },
+  { name: "Rust", command: "rustc --version" },
+  { name: "Cargo", command: "cargo --version" },
+  { name: "Rustup", command: "rustup --version" },
+  { name: "Visual Studio Code", command: "code --version" },
+  {
+    name: "Microsoft C++ Build Tools",
+    command:
+      '& "${env:ProgramFiles(x86)}\\Microsoft Visual Studio\\Installer\\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath',
+    note: "An installation path indicates that the C++ compiler component is installed. No output means it was not found by this check.",
+  },
+  {
+    name: "Microsoft Edge WebView2 Runtime",
+    command: [
+      "$paths = @(",
+      "    'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',",
+      "    'HKCU:\\SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'",
+      ")",
+      "",
+      "Get-ItemProperty -Path $paths -ErrorAction SilentlyContinue | Select-Object name, pv",
+    ].join("\n"),
+    note: "A version in the pv column indicates a registered WebView2 Runtime. No output means these registry locations did not report one.",
+  },
+  {
+    name: "Rust toolchain",
+    command: "rustup show",
+    note: "For Windows native builds, look for an active stable x86_64-pc-windows-msvc toolchain.",
+  },
 ];
 
 const settings = [
@@ -101,27 +124,31 @@ export function PhaseInitialization() {
           <span className="phase-step-number">02</span>
           <div>
             <h3>Check what is already installed</h3>
-            <p>Open PowerShell and run these commands.</p>
+            <p>Open PowerShell and run each check separately.</p>
           </div>
         </div>
-        <div className="code-card">
-          <div className="code-head">
-            <span className="code-lang">
-              <Terminal size={15} aria-hidden="true" />
-              powershell
-            </span>
-            <CopyButton text={checkCommands.join("\n")} />
-          </div>
-          <pre className="code-body">
-            <code>
-              {checkCommands.map((cmd) => (
-                <span className="code-line" key={cmd}>
-                  {cmd}
-                </span>
-              ))}
-            </code>
-          </pre>
-        </div>
+        <ol className="check-list">
+          {checks.map((check, index) => (
+            <li className="check-item" key={check.name}>
+              <h4>
+                {index + 1}. {check.name}
+              </h4>
+              <div className="code-card">
+                <div className="code-head">
+                  <span className="code-lang">
+                    <Terminal size={15} aria-hidden="true" />
+                    powershell
+                  </span>
+                  <CopyButton text={check.command} />
+                </div>
+                <pre className="code-body">
+                  <code>{check.command}</code>
+                </pre>
+              </div>
+              {"note" in check && <p className="check-note">{check.note}</p>}
+            </li>
+          ))}
+        </ol>
       </div>
       <div className="phase-step">
         <div className="phase-step-head">
