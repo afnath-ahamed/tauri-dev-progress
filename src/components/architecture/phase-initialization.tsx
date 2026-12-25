@@ -156,7 +156,7 @@ export function PhaseInitialization() {
           </div>
         </div>
       </div>
-      <div className="phase-step">
+      <div className="phase-step phase-settings">
         <div className="phase-step-head">
           <span className="phase-step-number">03</span>
           <div>
