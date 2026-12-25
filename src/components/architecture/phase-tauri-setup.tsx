@@ -7,6 +7,7 @@ import {
   windowsPathPattern,
 } from "@/components/architecture/project-session";
 import { useState } from "react";
+import { Pencil } from "lucide-react";
 
 const stack = [
   { label: "Desktop framework", value: "Tauri 2" },
@@ -92,10 +93,17 @@ export function PhaseTauriSetup() {
             <tr>
               <th scope="row">Project name</th>
               <td>
-                <code className="settings-mono">{projectName}</code>
-                <a className="tauri-edit-link" href="#phase-title">
-                  Edit in Phase 01
-                </a>
+                <div className="settings-edit-value">
+                  <code className="settings-mono">{projectName}</code>
+                  <a
+                    className="settings-edit-link"
+                    href="#phase-title"
+                    aria-label="Edit project name in Phase 01"
+                  >
+                    <Pencil size={13} aria-hidden="true" />
+                    <span>Edit in Phase 01</span>
+                  </a>
+                </div>
               </td>
             </tr>
             <tr>
@@ -133,12 +141,19 @@ export function PhaseTauriSetup() {
             <tr>
               <th scope="row">Cloned project folder</th>
               <td>
-                <code className="settings-mono tauri-folder-value">
-                  {localDirectory.trim() || "Set in Phase 02"}
-                </code>
-                <a className="tauri-edit-link" href="#repository-phase-title">
-                  Edit in Phase 02
-                </a>
+                <div className="settings-edit-value">
+                  <code className="settings-mono tauri-folder-value">
+                    {localDirectory.trim() || "Set in Phase 02"}
+                  </code>
+                  <a
+                    className="settings-edit-link"
+                    href="#repository-phase-title"
+                    aria-label="Edit cloned project folder in Phase 02"
+                  >
+                    <Pencil size={13} aria-hidden="true" />
+                    <span>Edit in Phase 02</span>
+                  </a>
+                </div>
               </td>
             </tr>
             {stack.map((item) => (

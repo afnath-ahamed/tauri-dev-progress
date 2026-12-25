@@ -201,6 +201,9 @@ test("phase 03 uses the earlier project name and cloned folder", async ({
     phase.getByRole("heading", { name: "Tauri 2 project initialization" }),
   ).toBeVisible();
   await expect(
+    phase.getByRole("link", { name: "Edit project name in Phase 01" }),
+  ).toHaveAttribute("href", "#phase-title");
+  await expect(
     phase.getByRole("textbox", { name: "Product name" }),
   ).toHaveValue("Prompt Library Studio");
   await expect(
@@ -231,7 +234,9 @@ test("phase 03 uses the earlier project name and cloned folder", async ({
     phase.getByRole("textbox", { name: "Cloned project folder" }),
   ).toHaveCount(0);
   await expect(
-    folderRow.getByRole("link", { name: "Edit in Phase 02" }),
+    folderRow.getByRole("link", {
+      name: "Edit cloned project folder in Phase 02",
+    }),
   ).toHaveAttribute("href", "#repository-phase-title");
   await expect(copy).toBeEnabled();
   const prompt = phase.locator(".agent-request code");
