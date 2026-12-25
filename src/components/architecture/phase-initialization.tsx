@@ -99,7 +99,7 @@ export function PhaseInitialization() {
         version check, and the project initialization settings for our selected
         stack on Windows.
       </p>
-      <div className="phase-step">
+      <div className="phase-step phase-prerequisites">
         <div className="phase-step-head">
           <span className="phase-step-number">01</span>
           <div>
