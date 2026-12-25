@@ -359,16 +359,41 @@ test("phase 05 adapts architecture guidance to the selected project", async ({
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   const phase = page.locator(".architecture-phase");
-  await expect(phase.getByText("PHASE 05")).toBeVisible();
+  await expect(phase.getByText("PHASE 05", { exact: true })).toBeVisible();
   await expect(phase.locator(".architecture-boundaries article")).toHaveCount(
     10,
   );
   await expect(phase.locator(".architecture-modes article")).toHaveCount(3);
+  await expect(
+    phase.getByRole("heading", { name: "03 / System flow" }),
+  ).toBeVisible();
+  await expect(
+    phase.getByRole("heading", { name: "10 / Prompt Library Studio examples" }),
+  ).toBeVisible();
+  await expect(
+    phase.getByRole("heading", { name: "08 / Synchronization lifecycle" }),
+  ).toBeVisible();
+  const folderMap = phase.getByRole("button", {
+    name: "Copy target folder map",
+  });
+  await folderMap.click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "prompt-library-studio/",
+  );
   const copy = phase.getByRole("button", { name: "Copy architecture request" });
   await expect(copy).toBeDisabled();
   await page
     .getByRole("textbox", { name: "Project name" })
     .fill("future-project");
+  await expect(
+    phase.getByRole("heading", { name: "10 / Prompt Library Studio examples" }),
+  ).toHaveCount(0);
+  await expect(phase.locator(".architecture-guide .code-body")).toContainText(
+    "future-project/",
+  );
+  await expect(
+    phase.locator(".architecture-guide .code-body"),
+  ).not.toContainText("prompts/");
   await page
     .locator(".repository-phase")
     .getByRole("textbox", { name: "Local directory" })

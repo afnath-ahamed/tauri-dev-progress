@@ -1,6 +1,7 @@
 "use client";
 
 import { CopyButton } from "@/components/architecture/copy-button";
+import { PhaseArchitectureGuide } from "@/components/architecture/phase-architecture-guide";
 import {
   projectNamePattern,
   useProjectSession,
@@ -165,6 +166,7 @@ export function PhaseProjectArchitecture() {
           needs it. SQLite, Supabase, UI libraries, and provider integrations
           are planned boundaries, not setup tasks in this phase.
         </p>
+        <PhaseArchitectureGuide projectName={projectName} />
         <div className="repository-request">
           <div className="repository-request-heading">
             <h4>Copy-ready architecture request</h4>

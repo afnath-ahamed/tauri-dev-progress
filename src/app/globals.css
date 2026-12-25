@@ -486,7 +486,154 @@ body:has(.blank-home) .skip {
   font-size: 13px;
   line-height: 1.6;
 }
+.architecture-guide {
+  display: grid;
+  gap: 14px;
+  margin: 30px 0;
+}
+.architecture-guide-heading {
+  padding: 8px 2px 4px;
+}
+.architecture-guide-heading h3 {
+  margin: 10px 0;
+  font-size: clamp(24px, 3vw, 34px);
+}
+.architecture-guide-heading p,
+.architecture-guide-section > p {
+  margin: 0 0 18px;
+  color: #626979;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.architecture-guide-section {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #dce1f1;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #fff, #fafbff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #dce1ef,
+    0 7px 16px #202b6810;
+}
+.architecture-guide-section h4 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+.architecture-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.architecture-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+.architecture-table th,
+.architecture-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e8f3;
+  vertical-align: top;
+}
+.architecture-table thead th {
+  color: #626979;
+  font-weight: 600;
+}
+.architecture-table tbody th {
+  min-width: 130px;
+  color: #252935;
+  font-weight: 700;
+}
+.architecture-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.architecture-guide-section > .architecture-guide-note {
+  margin: 16px 0 0;
+}
+.architecture-system-flow {
+  display: grid;
+  justify-items: stretch;
+  gap: 8px;
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+}
+.architecture-system-flow > div:not(.architecture-flow-branches),
+.architecture-flow-branches > div {
+  padding: 15px;
+  border: 1px solid #cdd3ec;
+  border-radius: 12px;
+  background: #f8f9ff;
+  box-shadow: 0 3px 0 #dce1ef;
+}
+.architecture-system-flow strong,
+.architecture-system-flow span {
+  display: block;
+}
+.architecture-system-flow span {
+  color: #626979;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.architecture-flow-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.architecture-guide-section .code-body {
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 11px;
+}
+.architecture-guide-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.architecture-guide-pair > div {
+  min-width: 0;
+}
+.architecture-sync-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.architecture-sync-steps li {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dce1f1;
+  border-radius: 12px;
+  background: #f8f9ff;
+}
+.architecture-sync-steps li > span {
+  display: block;
+  margin-bottom: 10px;
+  color: #1728ce;
+  font:
+    700 12px var(--font-mono),
+    ui-monospace,
+    monospace;
+}
+.architecture-sync-steps strong {
+  font-size: 12px;
+}
+.architecture-sync-steps p {
+  margin: 6px 0 0;
+  color: #626979;
+  font-size: 11px;
+  line-height: 1.5;
+}
 @media (max-width: 850px) {
+  .architecture-guide-pair {
+    grid-template-columns: 1fr;
+  }
+  .architecture-sync-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .architecture-boundaries {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -521,6 +668,13 @@ body:has(.blank-home) .skip {
   }
 }
 @media (max-width: 560px) {
+  .architecture-guide-section {
+    padding: 16px;
+  }
+  .architecture-flow-branches,
+  .architecture-sync-steps {
+    grid-template-columns: 1fr;
+  }
   .architecture-targets,
   .architecture-boundaries {
     grid-template-columns: 1fr;
