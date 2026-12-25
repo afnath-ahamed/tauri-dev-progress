@@ -1510,8 +1510,10 @@ footer {
 .tauri-phase {
   padding-top: 0;
 }
-.tauri-path-input {
-  width: 100%;
+.tauri-folder-value {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 .tauri-edit-link {
   display: inline-block;

@@ -223,9 +223,16 @@ test("phase 03 uses the earlier project name and cloned folder", async ({
     .locator(".repository-phase")
     .getByRole("textbox", { name: "Local directory" })
     .fill("D:\\Projects\\my-tauri-app");
+  const folderRow = phase.getByRole("row", { name: /Cloned project folder/ });
+  await expect(folderRow.locator("code")).toHaveText(
+    "D:\\Projects\\my-tauri-app",
+  );
   await expect(
     phase.getByRole("textbox", { name: "Cloned project folder" }),
-  ).toHaveValue("D:\\Projects\\my-tauri-app");
+  ).toHaveCount(0);
+  await expect(
+    folderRow.getByRole("link", { name: "Edit in Phase 02" }),
+  ).toHaveAttribute("href", "#repository-phase-title");
   await expect(copy).toBeEnabled();
   const prompt = phase.locator(".agent-request code");
   await expect(prompt).toContainText(

@@ -31,8 +31,7 @@ function identifierFrom(projectName: string) {
 }
 
 export function PhaseTauriSetup() {
-  const { projectName, localDirectory, setLocalDirectory } =
-    useProjectSession();
+  const { projectName, localDirectory } = useProjectSession();
   const [productNameOverride, setProductNameOverride] = useState<string | null>(
     null,
   );
@@ -134,22 +133,12 @@ export function PhaseTauriSetup() {
             <tr>
               <th scope="row">Cloned project folder</th>
               <td>
-                <input
-                  className="settings-input tauri-path-input"
-                  aria-label="Cloned project folder"
-                  placeholder={"D:\\Projects\\my-tauri-app"}
-                  value={localDirectory}
-                  onChange={(event) => setLocalDirectory(event.target.value)}
-                  aria-invalid={
-                    localDirectory.length > 0 &&
-                    !windowsPathPattern.test(localDirectory.trim())
-                  }
-                  aria-describedby="tauri-folder-help"
-                  spellCheck={false}
-                />
-                <span id="tauri-folder-help" className="settings-field-help">
-                  Use the absolute Windows folder from Phase 02.
-                </span>
+                <code className="settings-mono tauri-folder-value">
+                  {localDirectory.trim() || "Set in Phase 02"}
+                </code>
+                <a className="tauri-edit-link" href="#repository-phase-title">
+                  Edit in Phase 02
+                </a>
               </td>
             </tr>
             {stack.map((item) => (
