@@ -1516,6 +1516,73 @@ footer {
 .tauri-phase {
   padding-top: 0;
 }
+.launch-phase {
+  padding-top: 0;
+}
+.launch-target {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 22px 0;
+  color: #626979;
+  font-size: 12px;
+}
+.launch-target code {
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid #d9ddf0;
+  border-radius: 7px;
+  background: #f7f7ff;
+  color: #252935;
+  font:
+    12px var(--font-mono),
+    ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.launch-checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 25px;
+  padding: 0;
+  list-style: none;
+}
+.launch-checks li {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dce1f1;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fff, #fafbff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #dce1ef,
+    0 7px 16px #202b6810;
+}
+.launch-check-number {
+  display: block;
+  margin-bottom: 12px;
+  color: #1728ce;
+  font:
+    700 11px var(--font-mono),
+    ui-monospace,
+    monospace;
+}
+.launch-checks code {
+  color: #252935;
+  font:
+    600 13px var(--font-mono),
+    ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.launch-checks p {
+  margin: 10px 0 0;
+  color: #626979;
+  font-size: 12px;
+  line-height: 1.5;
+}
 .tauri-folder-value {
   display: inline-block;
   max-width: 100%;
@@ -1745,5 +1812,8 @@ footer {
   }
   .repository-request {
     padding: 17px;
+  }
+  .launch-checks {
+    grid-template-columns: 1fr;
   }
 }

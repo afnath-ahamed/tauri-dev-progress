@@ -272,3 +272,51 @@ test("phase 03 uses the earlier project name and cloned folder", async ({
     ),
   ).toBe(true);
 });
+
+test("phase 04 prepares desktop launch verification", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const phase = page.locator(".launch-phase");
+  await expect(
+    phase.getByRole("heading", { name: "Verify desktop application launch" }),
+  ).toBeVisible();
+  await expect(phase.locator(".launch-checks li")).toHaveCount(3);
+  const copy = phase.getByRole("button", { name: "Copy verification request" });
+  await expect(copy).toBeDisabled();
+  await expect(phase).toContainText("Set the folder in Phase 02 to copy");
+  await page
+    .locator(".repository-phase")
+    .getByRole("textbox", { name: "Local directory" })
+    .fill("D:\\Projects\\my-tauri-app");
+  await expect(phase.locator(".launch-target code")).toHaveText(
+    "D:\\Projects\\my-tauri-app",
+  );
+  await expect(copy).toBeEnabled();
+  const prompt = phase.locator(".repository-request code");
+  await expect(prompt).toContainText(
+    "pnpm tauri info, pnpm build, and pnpm tauri dev",
+  );
+  await expect(prompt).toContainText(
+    "desktop application window opens correctly",
+  );
+  await expect(prompt).toContainText("Fix only initialization-related errors");
+  await expect(prompt).toContainText(
+    "report launch verification as incomplete",
+  );
+  await copy.click();
+  expect(
+    (await page.evaluate(() => navigator.clipboard.readText())).replace(
+      /\r\n?/g,
+      "\n",
+    ),
+  ).toBe(await prompt.textContent());
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
