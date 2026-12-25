@@ -141,3 +141,48 @@ test("repository request updates with editable project details", async ({
     ),
   ).toBe(true);
 });
+
+test("phase 02 prepares a safe cloning request", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const phase = page.locator(".repository-phase");
+  await expect(
+    phase.getByRole("heading", { name: "GitHub repository setup and cloning" }),
+  ).toBeVisible();
+  const copy = phase.getByRole("button", { name: "Copy clone request" });
+  await expect(copy).toBeDisabled();
+  await phase
+    .getByRole("textbox", { name: "GitHub repository URL" })
+    .fill("https://example.com/not-github");
+  await phase
+    .getByRole("textbox", { name: "Local directory" })
+    .fill("relative-folder");
+  await expect(copy).toBeDisabled();
+  await phase
+    .getByRole("textbox", { name: "GitHub repository URL" })
+    .fill("https://github.com/example/my-tauri-app");
+  await phase
+    .getByRole("textbox", { name: "Local directory" })
+    .fill("D:\\Projects\\my-tauri-app");
+  await expect(copy).toBeEnabled();
+  const prompt = phase.locator(".repository-request code");
+  await expect(prompt).toContainText("https://github.com/example/my-tauri-app");
+  await expect(prompt).toContainText("D:\\Projects\\my-tauri-app");
+  await expect(prompt).toContainText(
+    "If the repository already exists locally, verify it instead of cloning again.",
+  );
+  await expect(prompt).toContainText("Do not overwrite existing files");
+  await copy.click();
+  expect(
+    (await page.evaluate(() => navigator.clipboard.readText())).replace(
+      /\r\n?/g,
+      "\n",
+    ),
+  ).toBe(await prompt.textContent());
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});

@@ -1,5 +1,6 @@
 import { ArchitectureNotes } from "@/components/architecture/architecture-notes";
 import { PhaseInitialization } from "@/components/architecture/phase-initialization";
+import { PhaseRepository } from "@/components/architecture/phase-repository";
 import { TauriHeroStage } from "@/components/architecture/tauri-hero-stage";
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
       <TauriHeroStage />
       <ArchitectureNotes />
       <PhaseInitialization />
+      <PhaseRepository />
     </main>
   );
 }
