@@ -63,10 +63,6 @@ body:has(.blank-home) .skip {
   color: #252935;
 }
 .notes-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 60px;
   margin-bottom: 66px;
 }
 .notes-kicker {
@@ -93,30 +89,11 @@ body:has(.blank-home) .skip {
   color: #1118b5;
 }
 .notes-intro {
-  position: relative;
-  max-width: 440px;
-  margin: 0 0 8px;
-}
-.notes-intro p {
-  position: relative;
-  z-index: 1;
+  max-width: 760px;
+  margin: 24px 0 0;
   color: #575e6e;
   line-height: 1.75;
   font-size: 17px;
-  margin: 0;
-}
-.intro-wash {
-  position: absolute;
-  inset: -34px -36px;
-  z-index: 0;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.94;
-}
-.intro-wash-art {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 .torn-sheet {
   position: relative;
@@ -424,11 +401,6 @@ body:has(.blank-home) .skip {
   text-underline-offset: 3px;
 }
 @media (max-width: 850px) {
-  .notes-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
-  }
   .notes-section {
     padding: 72px 28px;
   }
@@ -491,17 +463,7 @@ body:has(.blank-home) .skip {
     height: 36px;
   }
   .notes-intro {
-    margin: 22px 0 10px;
-  }
-  .intro-wash {
-    top: 50%;
-    bottom: auto;
-    left: -12px;
-    right: auto;
-    width: calc(100% + 24px);
-    aspect-ratio: 1600 / 535;
-    min-height: calc(100% + 24px);
-    transform: translateY(-50%);
+    margin-top: 20px;
   }
   .notes-heading h1 {
     letter-spacing: -0.045em;
