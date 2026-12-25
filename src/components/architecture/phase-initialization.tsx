@@ -94,10 +94,8 @@ export function PhaseInitialization() {
       <span className="notes-kicker">PHASE 01</span>
       <h2 id="phase-title">Project Initialization</h2>
       <p className="phase-lead">
-        Set up the tools we need before we create the project.{" "}
-        <strong>Steps 01–03</strong> cover the development prerequisites, the
-        version check, and the project initialization settings for our selected
-        stack on Windows.
+        <strong>Steps 01–03</strong> prepare the Windows development tools,
+        verify what is installed, and define the Tauri 2 project settings.
       </p>
       <div className="phase-step phase-prerequisites">
         <div className="phase-step-head">

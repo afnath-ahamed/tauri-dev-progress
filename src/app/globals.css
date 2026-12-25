@@ -925,7 +925,6 @@ footer {
   color: #575e6e;
   line-height: 1.75;
   font-size: 17px;
-  max-width: 640px;
   margin: 18px 0 0;
 }
 .phase-lead strong {
@@ -1546,9 +1545,6 @@ footer {
 }
 .repository-phase {
   padding-top: 0;
-}
-.repository-phase .phase-lead {
-  max-width: none;
 }
 .repository-step {
   border-color: #cdd3ec;
