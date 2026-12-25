@@ -75,7 +75,12 @@ export function ProjectSettings() {
         </tbody>
       </table>
       <div className="agent-request">
-        <h4>GitHub repository request for your agent</h4>
+        <div className="repository-request-heading">
+          <h4>GitHub repository request for your agent</h4>
+          <span aria-live="polite">
+            {canCopy ? "Ready to copy" : "Complete both fields to copy"}
+          </span>
+        </div>
         <p>
           Review the project name and description, then copy this request into
           your agent.

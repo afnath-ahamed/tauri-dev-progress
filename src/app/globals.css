@@ -1389,6 +1389,12 @@ footer {
   font-size: 17px;
   font-weight: 700;
 }
+.agent-request .repository-request-heading {
+  margin-bottom: 8px;
+}
+.agent-request .repository-request-heading h4 {
+  margin-bottom: 0;
+}
 .agent-request p {
   margin: 0 0 20px;
   color: #626979;

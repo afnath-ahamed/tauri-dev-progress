@@ -113,6 +113,7 @@ test("repository request updates with editable project details", async ({
     .first()
     .locator(".agent-request");
   const name = page.getByRole("textbox", { name: "Project name" });
+  await expect(request).toContainText("Ready to copy");
   await name.fill("my-tauri-app");
   await page
     .getByRole("textbox", { name: "Repository description" })
@@ -133,10 +134,14 @@ test("repository request updates with editable project details", async ({
     ),
   ).toBe(await request.locator("code").textContent());
   await name.fill("bad name");
+  await expect(request).toContainText("Complete both fields to copy");
   await expect(
     request.getByRole("button", { name: "Copy agent request" }),
   ).toBeDisabled();
   await expect(name).toHaveAttribute("aria-invalid", "true");
+  await name.fill("my-tauri-app");
+  await page.getByRole("textbox", { name: "Repository description" }).fill("");
+  await expect(request).toContainText("Complete both fields to copy");
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(
