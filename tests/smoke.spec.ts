@@ -67,3 +67,23 @@ test("prerequisite checks have individual copyable commands", async ({
     checks.nth(9).getByRole("button", { name: "Copy commands" }),
   ).toBeVisible();
 });
+
+test("complete verification block includes every prerequisite", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const block = page.locator(".complete-check");
+  await expect(
+    block.getByRole("heading", { name: /Complete verification commands/ }),
+  ).toBeVisible();
+  const command = block.locator("code");
+  for (let index = 1; index <= 11; index++) {
+    await expect(command).toContainText(`[${String(index).padStart(2, "0")}]`);
+  }
+  await expect(command).toContainText("vswhere.exe");
+  await expect(command).toContainText("Format-Table -AutoSize");
+  await expect(command).toContainText("rustup show");
+  await expect(
+    block.getByRole("button", { name: "Copy commands" }),
+  ).toBeVisible();
+});

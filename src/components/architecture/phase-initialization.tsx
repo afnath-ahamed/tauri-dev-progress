@@ -68,6 +68,24 @@ const checks = [
   },
 ];
 
+const completeVerificationCommand = [
+  'Write-Host "`n===== DEVELOPMENT ENVIRONMENT CHECK =====" -ForegroundColor Cyan',
+  "",
+  ...checks.flatMap((check, index) => [
+    `Write-Host "\`n[${String(index + 1).padStart(2, "0")}] ${check.name === "Rust toolchain" ? "Rust Toolchain" : check.name}" -ForegroundColor Yellow`,
+    index === 9
+      ? check.command
+          .replace(
+            "Select-Object name, pv",
+            "Select-Object name, pv | Format-Table -AutoSize",
+          )
+          .replace("\n\nGet-ItemProperty", "\nGet-ItemProperty")
+      : check.command,
+    "",
+  ]),
+  'Write-Host "`n===== VERIFICATION FINISHED =====" -ForegroundColor Cyan',
+].join("\n");
+
 const settings = [
   { label: "Project name", value: "prompt-library-studio", mono: true },
   { label: "Desktop framework", value: "Tauri 2" },
@@ -149,6 +167,25 @@ export function PhaseInitialization() {
             </li>
           ))}
         </ol>
+        <div className="complete-check">
+          <h4>Complete verification commands — All in one</h4>
+          <p>
+            Copy and paste the entire block into PowerShell to check everything
+            at once.
+          </p>
+          <div className="code-card">
+            <div className="code-head">
+              <span className="code-lang">
+                <Terminal size={15} aria-hidden="true" />
+                powershell
+              </span>
+              <CopyButton text={completeVerificationCommand} />
+            </div>
+            <pre className="code-body">
+              <code>{completeVerificationCommand}</code>
+            </pre>
+          </div>
+        </div>
       </div>
       <div className="phase-step">
         <div className="phase-step-head">

@@ -1089,6 +1089,30 @@ footer {
   line-height: 1.6;
   margin: 10px 0 0;
 }
+.complete-check {
+  margin: 34px 0 18px;
+  padding-top: 26px;
+  border-top: 1px solid #e0e3ed;
+}
+.complete-check h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.complete-check p {
+  margin: 0 0 18px;
+  color: #626979;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.complete-check .code-card {
+  border: 1px solid #e0e3ed;
+}
+.complete-check .code-body {
+  max-height: 420px;
+  overflow: auto;
+  white-space: pre;
+}
 .settings-table {
   width: 100%;
   margin: 6px 0 18px;
