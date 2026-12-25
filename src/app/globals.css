@@ -89,7 +89,6 @@ body:has(.blank-home) .skip {
   color: #1118b5;
 }
 .notes-intro {
-  max-width: 760px;
   margin: 24px 0 0;
   color: #575e6e;
   line-height: 1.75;
