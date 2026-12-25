@@ -1,15 +1,18 @@
 "use client";
 
 import { CopyButton } from "@/components/architecture/copy-button";
+import {
+  useProjectSession,
+  windowsPathPattern,
+} from "@/components/architecture/project-session";
 import { useState } from "react";
 
 const githubUrlPattern =
   /^(?:https:\/\/github\.com\/[^/\s]+\/[^/\s]+|git@github\.com:[^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/i;
-const windowsPathPattern = /^[a-z]:\\[^<>:"|?*\r\n]+$/i;
 
 export function PhaseRepository() {
   const [repositoryUrl, setRepositoryUrl] = useState("");
-  const [localDirectory, setLocalDirectory] = useState("");
+  const { localDirectory, setLocalDirectory } = useProjectSession();
   const validUrl = githubUrlPattern.test(repositoryUrl.trim());
   const validDirectory = windowsPathPattern.test(localDirectory.trim());
   const ready = validUrl && validDirectory;

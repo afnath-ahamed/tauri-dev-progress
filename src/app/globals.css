@@ -1507,6 +1507,27 @@ footer {
 .repository-phase {
   padding-top: 0;
 }
+.tauri-phase {
+  padding-top: 0;
+}
+.tauri-path-input {
+  width: 100%;
+}
+.tauri-edit-link {
+  display: inline-block;
+  margin-left: 12px;
+  color: #1118b5;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.settings-field-help {
+  display: block;
+  margin-top: 6px;
+  color: #626979;
+  font-size: 11px;
+  line-height: 1.4;
+}
 .repository-step {
   border-color: #cdd3ec;
   background: linear-gradient(145deg, #fff 0%, #f8f9ff 64%, #eef0ff 100%);

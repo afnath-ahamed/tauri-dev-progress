@@ -108,7 +108,10 @@ test("repository request updates with editable project details", async ({
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  const request = page.locator(".agent-request");
+  const request = page
+    .locator(".phase-section")
+    .first()
+    .locator(".agent-request");
   const name = page.getByRole("textbox", { name: "Project name" });
   await name.fill("my-tauri-app");
   await page
@@ -183,6 +186,72 @@ test("phase 02 prepares a safe cloning request", async ({ page, context }) => {
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("phase 03 uses the earlier project name and cloned folder", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const phase = page.locator(".tauri-phase");
+  await expect(
+    phase.getByRole("heading", { name: "Tauri 2 project initialization" }),
+  ).toBeVisible();
+  await expect(
+    phase.getByRole("textbox", { name: "Product name" }),
+  ).toHaveValue("Prompt Library Studio");
+  await expect(
+    phase.getByRole("textbox", { name: "Application identifier" }),
+  ).toHaveValue("com.promptlibrarystudio.app");
+  const copy = phase.getByRole("button", {
+    name: "Copy initialization request",
+  });
+  await expect(copy).toBeDisabled();
+  await page
+    .getByRole("textbox", { name: "Project name" })
+    .fill("my-tauri-app");
+  await expect(
+    phase.getByRole("textbox", { name: "Product name" }),
+  ).toHaveValue("My Tauri App");
+  await expect(
+    phase.getByRole("textbox", { name: "Application identifier" }),
+  ).toHaveValue("com.mytauriapp.app");
+  await page
+    .locator(".repository-phase")
+    .getByRole("textbox", { name: "Local directory" })
+    .fill("D:\\Projects\\my-tauri-app");
+  await expect(
+    phase.getByRole("textbox", { name: "Cloned project folder" }),
+  ).toHaveValue("D:\\Projects\\my-tauri-app");
+  await expect(copy).toBeEnabled();
+  const prompt = phase.locator(".agent-request code");
+  await expect(prompt).toContainText(
+    "inside the existing cloned GitHub repository at D:\\Projects\\my-tauri-app",
+  );
+  await expect(prompt).toContainText(
+    "preserve any existing README and Git configuration",
+  );
+  await expect(prompt).toContainText("Do not implement application features");
+  await copy.click();
+  expect(
+    (await page.evaluate(() => navigator.clipboard.readText())).replace(
+      /\r\n?/g,
+      "\n",
+    ),
+  ).toBe(await prompt.textContent());
+  await phase
+    .getByRole("textbox", { name: "Application identifier" })
+    .fill("invalid identifier");
+  await expect(
+    phase.getByRole("button", { name: "Copy initialization request" }),
+  ).toBeDisabled();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
 });

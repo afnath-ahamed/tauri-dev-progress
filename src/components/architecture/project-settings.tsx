@@ -1,6 +1,10 @@
 "use client";
 
 import { CopyButton } from "@/components/architecture/copy-button";
+import {
+  projectNamePattern,
+  useProjectSession,
+} from "@/components/architecture/project-session";
 import { useState } from "react";
 
 const settings = [
@@ -15,11 +19,11 @@ const settings = [
 ];
 
 export function ProjectSettings() {
-  const [projectName, setProjectName] = useState("prompt-library-studio");
+  const { projectName, setProjectName } = useProjectSession();
   const [description, setDescription] = useState(
     "A cross-platform desktop application built with Tauri 2, React, TypeScript, Rust, Vite, and pnpm.",
   );
-  const validName = /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(projectName.trim());
+  const validName = projectNamePattern.test(projectName.trim());
   const canCopy = validName && description.trim().length > 0;
   const request = [
     `Create a private GitHub repository named \`${projectName.trim() || "[PROJECT_NAME]"}\`.`,
