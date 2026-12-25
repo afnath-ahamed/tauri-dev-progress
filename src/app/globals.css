@@ -1230,6 +1230,79 @@ footer {
   line-height: 1.6;
   margin: 10px 0 0;
 }
+.phase-checks {
+  border-color: #cdd3ec;
+  background: linear-gradient(145deg, #fff 0%, #f8f9ff 64%, #eef0ff 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 4px 0 #d1d7ee,
+    0 22px 48px #202b681b;
+}
+.phase-checks .phase-step-number {
+  background: linear-gradient(145deg, #fff, #e7eaff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 0 #c4cbf0,
+    0 7px 13px #202b681c;
+}
+.phase-checks .check-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+.phase-checks .check-item + .check-item {
+  margin-top: 0;
+}
+.phase-checks .check-item {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dce1f1;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fff, #fafbff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #dce1ef,
+    0 7px 16px #202b6810;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.phase-checks .check-item:focus-within {
+  border-color: #b8c2ec;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 0 #cbd2ed,
+    0 10px 22px #202b681a;
+}
+.phase-checks .check-item .code-card,
+.phase-checks .complete-check .code-card {
+  border-color: #d9ddeb;
+  background: #eff1f8;
+  box-shadow:
+    inset 0 2px 5px #68739320,
+    0 1px 0 #fff;
+}
+.phase-checks .code-copy {
+  background: linear-gradient(180deg, #fff, #f3f5ff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #c5ccee,
+    0 5px 10px #202b6817;
+}
+.phase-checks .code-copy:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px #202b6826;
+}
+.phase-checks .complete-check {
+  padding: 22px;
+  border: 1px solid #dce1f1;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fff, #fafbff);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 2px 0 #dce1ef,
+    0 7px 16px #202b6810;
+}
 .complete-check {
   margin: 34px 0 18px;
   padding-top: 26px;
