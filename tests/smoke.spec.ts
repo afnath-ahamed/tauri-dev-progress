@@ -87,3 +87,20 @@ test("complete verification block includes every prerequisite", async ({
     block.getByRole("button", { name: "Copy commands" }),
   ).toBeVisible();
 });
+
+test("prerequisite checklist tracks and saves progress", async ({ page }) => {
+  await page.goto("/");
+  const progress = page.getByLabel("Prerequisite check progress");
+  await expect(progress).toContainText("0 of 11 checked");
+  await expect(progress).toContainText("Next: Git");
+  await page.getByRole("checkbox", { name: "Mark Git as verified" }).check();
+  await expect(progress).toContainText("1 of 11 checked");
+  await expect(progress).toContainText("Next: Node.js");
+  await page.reload();
+  await expect(
+    page.getByRole("checkbox", { name: "Mark Git as verified" }),
+  ).toBeChecked();
+  await expect(progress).toContainText("1 of 11 checked");
+  await page.getByRole("checkbox", { name: "Mark Git as verified" }).uncheck();
+  await expect(progress).toContainText("0 of 11 checked");
+});

@@ -1,4 +1,5 @@
 import { CopyButton } from "@/components/architecture/copy-button";
+import { PrerequisiteChecklist } from "@/components/architecture/prerequisite-checklist";
 import { ExternalLink, Link2, Terminal } from "lucide-react";
 
 const tools = [
@@ -145,28 +146,7 @@ export function PhaseInitialization() {
             <p>Open PowerShell and run each check separately.</p>
           </div>
         </div>
-        <ol className="check-list">
-          {checks.map((check, index) => (
-            <li className="check-item" key={check.name}>
-              <h4>
-                {index + 1}. {check.name}
-              </h4>
-              <div className="code-card">
-                <div className="code-head">
-                  <span className="code-lang">
-                    <Terminal size={15} aria-hidden="true" />
-                    powershell
-                  </span>
-                  <CopyButton text={check.command} />
-                </div>
-                <pre className="code-body">
-                  <code>{check.command}</code>
-                </pre>
-              </div>
-              {"note" in check && <p className="check-note">{check.note}</p>}
-            </li>
-          ))}
-        </ol>
+        <PrerequisiteChecklist checks={checks} />
         <div className="complete-check">
           <h4>Complete verification commands — All in one</h4>
           <p>
