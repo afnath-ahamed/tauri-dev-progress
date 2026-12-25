@@ -33,9 +33,8 @@ export function PhaseRepository() {
       <span className="notes-kicker">PHASE 02</span>
       <h2 id="repository-phase-title">GitHub repository setup and cloning</h2>
       <p className="phase-lead">
-        Use the URL returned after creating the repository in Phase 01. Choose
-        an absolute local folder, then copy the prepared request into your
-        agent.
+        Use the repository URL from Phase 01 and an absolute Windows folder,
+        then copy the request to clone and verify.
       </p>
       <div className="phase-step repository-step">
         <div className="phase-step-head">
