@@ -22,7 +22,7 @@ const checks = [
 export function PhaseLaunchVerification() {
   const { localDirectory } = useProjectSession();
   const ready = windowsPathPattern.test(localDirectory.trim());
-  const manualCommand = `Set-Location -LiteralPath '${(localDirectory.trim() || "{{local_directory}}").replace(/'/g, "''")}'\npnpm tauri dev`;
+  const manualCommand = `cd "${(localDirectory.trim() || "{{local_directory}}").replace(/`/g, "``").replace(/\$/g, "`$")}"\npnpm tauri dev`;
   const request = [
     `Verify the initialized Tauri 2 project in ${localDirectory.trim() || "{{local_directory}}"} by running pnpm tauri info, pnpm build, and pnpm tauri dev.`,
     "",
