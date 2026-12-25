@@ -5,7 +5,7 @@ import {
   useProjectSession,
   windowsPathPattern,
 } from "@/components/architecture/project-session";
-import { Pencil } from "lucide-react";
+import { Pencil, Terminal } from "lucide-react";
 
 const checks = [
   {
@@ -22,6 +22,7 @@ const checks = [
 export function PhaseLaunchVerification() {
   const { localDirectory } = useProjectSession();
   const ready = windowsPathPattern.test(localDirectory.trim());
+  const manualCommand = `Set-Location -LiteralPath '${(localDirectory.trim() || "{{local_directory}}").replace(/'/g, "''")}'\npnpm tauri dev`;
   const request = [
     `Verify the initialized Tauri 2 project in ${localDirectory.trim() || "{{local_directory}}"} by running pnpm tauri info, pnpm build, and pnpm tauri dev.`,
     "",
@@ -99,6 +100,34 @@ export function PhaseLaunchVerification() {
               <code>{request}</code>
             </pre>
           </div>
+        </div>
+        <div className="launch-manual">
+          <h4>Launch it yourself</h4>
+          <p>From the cloned project folder, run:</p>
+          <div className="code-card">
+            <div className="code-head">
+              <span className="code-lang">
+                <Terminal size={15} aria-hidden="true" />
+                powershell
+              </span>
+              <CopyButton
+                text={manualCommand}
+                label="Copy launch commands"
+                disabled={!ready}
+              />
+            </div>
+            <pre className="code-body">
+              <code>{manualCommand}</code>
+            </pre>
+          </div>
+          <p>
+            This starts Vite, compiles the Rust backend, and opens the desktop
+            app.
+          </p>
+          <p>
+            To stop, press <kbd>Ctrl+C</kbd> in the terminal and confirm with{" "}
+            <kbd>Y</kbd> if prompted.
+          </p>
         </div>
       </div>
     </section>

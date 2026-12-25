@@ -286,6 +286,10 @@ test("phase 04 prepares desktop launch verification", async ({
   await expect(phase.locator(".launch-checks li")).toHaveCount(3);
   const copy = phase.getByRole("button", { name: "Copy verification request" });
   await expect(copy).toBeDisabled();
+  const manual = phase.locator(".launch-manual");
+  await expect(
+    manual.getByRole("button", { name: "Copy launch commands" }),
+  ).toBeDisabled();
   await expect(phase).toContainText("Set the folder in Phase 02 to copy");
   await page
     .locator(".repository-phase")
@@ -295,6 +299,19 @@ test("phase 04 prepares desktop launch verification", async ({
     "D:\\Projects\\my-tauri-app",
   );
   await expect(copy).toBeEnabled();
+  await expect(manual.locator("code")).toHaveText(
+    "Set-Location -LiteralPath 'D:\\Projects\\my-tauri-app'\npnpm tauri dev",
+  );
+  await expect(
+    manual.getByRole("button", { name: "Copy launch commands" }),
+  ).toBeEnabled();
+  await manual.getByRole("button", { name: "Copy launch commands" }).click();
+  expect(
+    (await page.evaluate(() => navigator.clipboard.readText())).replace(
+      /\r\n?/g,
+      "\n",
+    ),
+  ).toBe(await manual.locator("code").textContent());
   const prompt = phase.locator(".repository-request code");
   await expect(prompt).toContainText(
     "pnpm tauri info, pnpm build, and pnpm tauri dev",
@@ -313,6 +330,13 @@ test("phase 04 prepares desktop launch verification", async ({
       "\n",
     ),
   ).toBe(await prompt.textContent());
+  await page
+    .locator(".repository-phase")
+    .getByRole("textbox", { name: "Local directory" })
+    .fill("D:\\Project's App\\my-tauri-app");
+  await expect(manual.locator("code")).toContainText(
+    "D:\\Project''s App\\my-tauri-app",
+  );
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(
